@@ -10,4 +10,4 @@
   * Only the concrete Types from UML metamodel are implemented as concrete classes (abstract classes are explicitly implemented)
   * The **Element** type, the abstract super-type in Uml from which all classes derived is implemented as abstract class. All implementation classes derive from this abstract class
   * Each concrete implements the Interface with the same name.
-  * A concnrete class that derives from a concrete class uses the class from the implementation namespace to derive from
+  * A concrete class that derives from a concrete class uses the class from the implementation namespace to derive from as well as the interface with the same name
