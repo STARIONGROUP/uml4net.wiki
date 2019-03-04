@@ -1,3 +1,5 @@
+Formal OMG docs on UML can be found here https://www.omg.org/spec/UML/
+
 
 * All UML classes are implemented as an Interface to allow multiple inheritance
   * the interfaces are placed in a namespace(folder) as specified in the UML metamodel
