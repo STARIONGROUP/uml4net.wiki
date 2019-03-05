@@ -3,8 +3,10 @@ Formal OMG docs on UML can be found here https://www.omg.org/spec/UML/
 
 * All UML classes are implemented as an Interface to allow multiple inheritance
   * the interfaces are placed in a namespace(folder) as specified in the UML metamodel
-  * Derived properties are implemented as functions. The following xml docs are placed on derived properties: `<remarks> Derived Property.</remarks>`
-  * Subsetted properties get the following xml docs: `<remarks> Subsets <see cref="InterfaceName.PropertyName"/>.</remarks>`
+  * Derived properties are implemented as functions. 
+  * Each interface is decorated with the `ClassAttribute` attribute
+  * Each property is decorated with the `MultiplicityElementAttribute` and `PropertyAttribute` attribute
+
 
 * Composite Aggregation is captured with the **OwnerList<Element>** helper class
   * used also for references that are modelled with an upper-bound of 1
