@@ -1,18 +1,57 @@
-Formal OMG docs on UML can be found here https://www.omg.org/spec/UML/
+**uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from a canonical XMI file and generate code on the basis of its content.
 
+The **uml4net** suite comprises the following libraries/packages:
 
-* All UML classes are implemented as an Interface to allow multiple inheritance
-  * the interfaces are placed in a namespace(folder) as specified in the UML metamodel
-  * Derived properties are implemented as functions. 
-  * Each interface is decorated with the `ClassAttribute` attribute
-  * Each property is decorated with the `MultiplicityElementAttribute` and `PropertyAttribute` attribute
+  - `uml4net`: The core library that contains all the class definitions as they appear in the UML 2.5.1 specification.
+  - `uml4net.Extensions`: A library that provides extension methods for the uml4net library. 
+  - `uml4net.xmi`: A typed XMI reader library to read a canonical XMI file that contains a UML model. 
+  - `uml4net.HandleBars`: Provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation.
+  - `uml4net.Reporting`: Provides a number of report generators (html, xlsx, text) that generate documentation on the basis of the loaded UML model.
+  - `uml4net.Tools`: A commandline application that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
 
+## Code Quality
 
-* Composite Aggregation is captured with the **OwnerList<Element>** helper class
-  * used also for references that are modelled with an upper-bound of 1
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=coverage)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
+[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
 
-* In the **Uml.Implementation** namespace the classes are defined
-  * Only the concrete Types from UML metamodel are implemented as concrete classes (abstract classes are explicitly implemented)
-  * The **Element** type, the abstract super-type in Uml from which all classes derived is implemented as abstract class. All implementation classes derive from this abstract class
-  * Each concrete implements the Interface with the same name.
-  * _A concrete class that derives from a concrete class uses the class from the implementation namespace to derive from as well as the interface with the same name_ TBD
+## Installation
+
+The package are available on Nuget at:
+
+  - [uml4net](https://www.nuget.org/packages/uml4net): ![NuGet Version](https://img.shields.io/nuget/v/uml4net)
+  - [uml4net.Extensions](https://www.nuget.org/packages/uml4net.Extensions): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Extensions)
+  - [uml4net.xmi](https://www.nuget.org/packages/uml4net.xmi): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.xmi)
+  - [uml4net.HandleBars](https://www.nuget.org/packages/uml4net.HandleBars): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.HandleBars)
+  - [uml4net.Reporting](https://www.nuget.org/packages/uml4net.Reporting): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Reporting)
+  - [uml4net.Tools](https://www.nuget.org/packages/uml4net.Tools): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Tools)
+
+## Build Status
+
+GitHub actions are used to build and test the uml4net libraries
+
+Branch | Build Status
+------- | :------------
+Master | ![Build Status](https://github.com/STARIONGROUP/uml4net/actions/workflows/CodeQuality.yml/badge.svg?branch=master)
+Development | ![Build Status](https://github.com/STARIONGROUP/uml4net/actions/workflows/CodeQuality.yml/badge.svg?branch=development)
+
+## UML Documentation
+
+The Object Management Group (OMG) is an international technology standards consortium. It was founded in 1989 with the goal of creating and maintaining vendor-neutral, interoperable, and portable standards for distributed computing. UML is one of the standards provided by OMG at http://www.omg.org/spec/UML/
+
+# License
+
+The uml4net libraries are provided to the community under the Apache License 2.0.
+
+# Contributions
+
+Contributions to the code-base are welcome. However, before we can accept your contributions we ask any contributor to sign the Contributor License Agreement (CLA) and send this digitaly signed to s.gerene@stariongroup.eu. You can find the CLA's in the CLA folder.
+
+[Contribution guidelines for this project](.github/CONTRIBUTING.md)
