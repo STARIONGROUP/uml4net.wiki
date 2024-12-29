@@ -1,13 +1,21 @@
-**uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from a canonical XMI file and generate code on the basis of its content.
+**uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from a canonical XMI file and generate code on the basis of its content. A large part of the classes contained in the various projects are code generated using uml4net itself by parsing the **Normative Machine Readable Documents** provided with the spec:
+
+| Description | URL |
+| ----------- | --- |
+| UML 2.5.1 Abstract Syntax Metamodel | [UML/20161101/UML.xmi](https://www.omg.org/spec/UML/20161101/UML.xmi) |
+| UML 2.5.1 Primitive Types | [UML/20161101/PrimitiveTypes.xmi](https://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi) |
+| UML 2.5.1 Standard Profile | [ 	UML/20161101/StandardProfile.xmi](https://www.omg.org/spec/UML/20161101/StandardProfile.xmi) |
+| UML 2.5.1 Diagram Interchange Metamodel | [UML/20161101/UMLDI.xmi](https://www.omg.org/spec/UML/20161101/UMLDI.xmi) |
+
 
 The **uml4net** suite comprises the following libraries/packages:
 
-  - `uml4net`: The core library that contains all the class definitions as they appear in the UML 2.5.1 specification.
-  - `uml4net.Extensions`: A library that provides extension methods for the uml4net library. 
-  - `uml4net.xmi`: A typed XMI reader library to read a canonical XMI file that contains a UML model. 
-  - `uml4net.HandleBars`: Provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation.
-  - `uml4net.Reporting`: Provides a number of report generators (html, xlsx, text) that generate documentation on the basis of the loaded UML model.
-  - `uml4net.Tools`: A commandline application that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
+  - `uml4net`: The core [[library/project|uml4net.project]] that contains all the class definitions as they appear in the UML 2.5.1 specification.
+  - `uml4net.Extensions`: A [[library/project|uml4net.Extensions.project]] that provides extension methods for the uml4net library/project. 
+  - `uml4net.xmi`: A typed XMI reader [[library/project|uml4net.xmi.project]] to read a canonical XMI file that contains a UML model. 
+  - `uml4net.HandleBars`: A [[library/project|uml4net.HandleBars.project]] that provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation.
+  - `uml4net.Reporting`: A [[library/project|uml4net.Reporting.project]] that provides a number of report generators (html, xlsx, text) that generate documentation on the basis of the loaded UML model.
+  - `uml4net.Tools`: A [[commandline application|uml4net.Tools.project]] that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
 
 ## Code Quality
 
