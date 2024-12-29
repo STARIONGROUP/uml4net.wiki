@@ -2,7 +2,7 @@
 
 The `uml4net` project contains the core classes, interfaces and enumerations that are documented in the [UML 2.5.1 specification](https://www.omg.org/spec/UML/). This project is intended:
   - To be as lean as possible.
-  - To have the minimal dependencies on other libraries or projects.
+  - To have the minimal number of dependencies on other libraries or projects.
   - To contain only the bare minimum required to represent the UML 2.5.1 metamodel in C#,
   - To be self documenting to make the life of developers and consumers as simple as possible.
 
@@ -17,7 +17,7 @@ The other project folders contain hand-coded classes:
 
 ## The UML metamodel translated to C#
 
-The UML 2.5.1 specification make use of multiple inheritance to describe the UML metamodel. Multiple inheritance is not supported in C# for classes with the exception of interfaces. A C# class inherit from at most 1 other class and can implement multiple interfaces. A C# interface can inherit from multiple interfaces.
+The UML 2.5.1 specification makes use of multiple inheritance to describe the UML metamodel. Multiple inheritance is not supported in C# for classes with the exception of interfaces. A C# class can inherit from at most 1 other class and can implement multiple interfaces. A C# interface can inherit from multiple interfaces. These rules are used to implement UML 2.5.1 in C# as follows:
 
 #### Interfaces
 
@@ -57,7 +57,7 @@ The top level class from which everything derives, called **Element**, has two a
   - Owner [0..1]: The Element that owns this Element {readonly, derived, derived-union}.
   - OwnedElement [0..*]: The Elements owned by this Element {readonly, derived, derived-union}.
 
-Since the **Owner** property is `{readonly, derived, derived-union}` it cannot be set, when reading an XMI document that contains a UML model, the ownership is encoded. The partial `IElement` interface has an extra hand-coded property called `Possessor` property of type `IElement` used to set the `Possessor`. The `IElement.Owner` property returns the set `Possesor` or null if it is not set.
+Since the **Owner** property is `{readonly, derived, derived-union}`, it cannot be set. When reading an XMI document that contains a UML model, the ownership is encoded. The partial `IElement` interface has an extra hand-coded property called `Possessor` property of type `IElement` used to set the ownership relation when read from the XMI document. The `IElement.Owner` derived property returns the set `Possesor` or null if it is not set.
 
 The `OwnedElement` property, and all composite aggregations found in the UML model, are implemted using the `IContainerList<T>` interface. When an instance of T is added to a `IContainerList<T>` the owner is immediately set as well using the `Possessor` property.
 
