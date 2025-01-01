@@ -1,6 +1,7 @@
 ## uml4net
 1. [[Home]]
 1. [[uml4net Tools|uml4net.Tools]]
+1. [[Code Generation Tutorial|Code-Generation-Tutorial]]
 1. [[Developers Experience|Developers-Experience]]
 
 ## uml4net Solution
@@ -10,6 +11,8 @@
 1. [[uml4net.HandleBars project|uml4net.HandleBars.project]]
 1. [[uml4net.Reporting project|uml4net.Reporting.project]]
 1. [[uml4net.Tools project|uml4net.Tools.project]]
+
+
 
 ## Build and Release
 1. [[Build and Release|Build-And-Release]]

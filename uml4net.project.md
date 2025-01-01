@@ -49,7 +49,7 @@ The UML 2.5.1 specification makes use of multiple inheritance to describe the UM
 
 > The generated classes can be found in the `AutoGenClasses` folder.
 
-## Containment, ownership and the Possesor
+## Containment, Ownership and the Possesor
 
 In UML, ownership refers to the relationship where one element (the owner) is responsible for the existence, lifecycle, or behavior of another element (the owned element). This is typically implemented using composite aggregation. 
 
@@ -61,9 +61,9 @@ Since the **Owner** property is `{readonly, derived, derived-union}`, it cannot 
 
 The `OwnedElement` property, and all composite aggregations found in the UML model, are implemted using the `IContainerList<T>` interface. When an instance of T is added to a `IContainerList<T>` the owner is immediately set as well using the `Possessor` property.
 
-## IXmiElement and XmiElement
+## IXmiElement and XmiElement, the XmiElementCache and the Assembler
 
-The `IXmiElement` interface and `XmiElement` are hand-coded classes that facilitate processing a UML model from an XMI file and returning a fully dereferenced object graph of saind UML model.
+The `IXmiElement` interface and `XmiElement` are hand-coded classes that facilitate, together with the `XmiElementCache` and `Assembler`,  processing a UML model from a data source such as an XMI file and returning a fully dereferenced object graph of a UML model.
 
 Each class in the UML model derives from `XmiElement`. The `XmiElement` class exposes the following properties:
   - XmiId: the unique identifier of the Element in the XMI document.
@@ -71,6 +71,10 @@ Each class in the UML model derives from `XmiElement`. The `XmiElement` class ex
   - XmiType: the name of the XMI type
   - SingleValueReferencePropertyIdentifiers: a dictionary of single-valued reference properties and the associated unique identifiers. The key is the name of the property, the value is the unique identifier (XmiId) of the referenced Type.
   - MultiValueReferencePropertyIdentifiers: a dictionary of multivalued reference properties and the associated unique identifiers. The key is the name of the property, the values are the unique identifiers (XmiId) of the referenced Types.
+
+ The `XmiElementCache` and `Assembler` work in unison to dereference an object graph. This is necessary when the reference properties of the IXmiElement instances (the UML classes) are not pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
+
+ The `Assembler` exposes the `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property,  of other `XmiElement` instances.
 
 ## Decoration Attributes
 
