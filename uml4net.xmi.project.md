@@ -27,13 +27,13 @@ var xmiReaderResult = reader.Read(<...path to XMI file...>);
 
 ```
 
-The XmiReaderResult contains all Packages, inlcuding the root Package, that were read. The root Package is the Package, Model or Profile that is at the root of the XMI document being read.
+The `XmiReaderResult` contains all Packages, inlcuding the root Package, that were read. The root Package is the Package, Model or Profile that is at the root of the XMI document being read.
 
 The `.UsingSettings` method is used to configure the settings. The following can be set:
   - LocalReferenceBasePath: the path to the folder where external references (referenced UML models) are available.
   - PathMaps: a dictionary of path maps that are using in the XMI documents. a path map act as virtual path or aliase that maps to physical file locations
 
-The use of the PathMapMap is demonstrated with the following code snippet:
+The use of `PathMaps` is demonstrated with the following code snippet:
 
 ```
 var reader = XmiReaderBuilder.Create()
@@ -60,15 +60,11 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
 
     stream.Seek(0, SeekOrigin.Begin);
 
-    var sw = Stopwatch.StartNew();
-
     using (var reader = new StreamReader(stream, detectEncodingFromByteOrderMarks: true))
 
     using (var xmlReader = XmlReader.Create(reader, settings))
     {
         var defaultLineInfo = xmlReader as IXmlLineInfo;
-
-        this.logger.LogTrace("starting to read xml");
 
         while (xmlReader.Read())
         {
@@ -115,10 +111,6 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
         }
     }
 
-    var currentlyElapsedMilliseconds = sw.ElapsedMilliseconds;
-    this.logger.LogTrace("xml read in {Time}", currentlyElapsedMilliseconds);
-    sw.Stop();
-
     this.TryResolveExternalReferences(xmiReaderResult);
 
     if (isRoot)
@@ -134,6 +126,6 @@ The `XmiReader` is responsible for starting the process to resolve external refe
 
 > The `ExternalReferenceResolver` can resolve all external references that are available at the `LocalReferenceBasePath` that are referenced from any XMI model file that is found, also during the process where external references are resolved.
 
-The `Assembler` works together with the `XmiElementCache` to dereference an object graph. This is necessary when the reference properties of the IXmiElement instances (the UML classes) are not pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
+The `Assembler` works together with the `XmiElementCache` to dereference an object graph. This is necessary when the reference properties of the `IXmiElement` instances (the UML classes) are not pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
 
- The `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property,  of other `XmiElement` instances.
+ The `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property, of other `XmiElement` instances.
