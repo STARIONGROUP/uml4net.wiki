@@ -2,6 +2,8 @@
 
 **uml4net Tools** is a commandline application used to process a UML model and generate a report on the contents of that model. The application is distributed as an executable via the Releases as well as a dotnet tool available from https://nuget.org.
 
+> The developer documentation of `uml4net.Tools` is [[here|uml4net.Tools.project]]. This page covers the user manual.
+
 ## Installation
 
 ### Windows 64 bit

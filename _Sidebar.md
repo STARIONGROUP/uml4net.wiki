@@ -11,8 +11,7 @@
 1. [[uml4net.HandleBars project|uml4net.HandleBars.project]]
 1. [[uml4net.Reporting project|uml4net.Reporting.project]]
 1. [[uml4net.Tools project|uml4net.Tools.project]]
-
-
+1. [[uml4net.CodeGenerator project|uml4net.CodeGenerator.project]]
 
 ## Build and Release
 1. [[Build and Release|Build-And-Release]]

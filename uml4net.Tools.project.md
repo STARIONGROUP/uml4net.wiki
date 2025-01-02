@@ -1,5 +1,7 @@
 ## Introduction
 
+> The user manual of `uml4net.Tools` is [[here|uml4net.Tools]]. This page covers the developer documentation
+
 The `uml4net.Tools` project is a commandline application using the **System.CommandLine** and **System.CommandLine.Hosting** infrastructure to create Commands and Options to enable the generation of reports. The report generators from the [[uml4net.Reporting project|uml4net.Reporting.project]] are used to generate the actual reports. The `uml4net.Tools` project wraps them using Commands.
 
 **System.CommandLine** provides essential functionality, such as parsing, invocation, and rendering support. The Command composition defines the structure and the way the app looks and feels. A ICommandHandler is assigned to a Command which is used during the invocation phase and provides model-binding functionality.
