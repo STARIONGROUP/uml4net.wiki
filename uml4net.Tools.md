@@ -52,6 +52,7 @@ The application supports the following commands and options to generate the repo
 | ------------------ | --------- | -------------------------- | ------- | 
 | --no-logo          |           | Suppresses the logo        | false |
 | --input-model      | -i        | The path to the UML file | model.xmi |
+| --pathmaps         | -m        | multiple key=value entries to map a pathmap to a file | - | 
 | --output-report    | -o        | The path to the tabular report file. The extension is required to be .xlsx | tabular-report.xlsx |
 | --auto-open-report | -a        | Open the generated report with its default application | false |
 | --help             | -?        | shows help information     | false |
@@ -59,9 +60,13 @@ The application supports the following commands and options to generate the repo
 windows executable:
 ```
 uml4net.Tools.exe -? 
-uml4net.Tools.exe inspect --input-model <path-to-ecore-model> --output-report <path-to-output-report.txt>
-uml4net.Tools.exe excel-report --input-model <path-to-ecore-model> --output-report <path-to-output-report.xlsx>
-uml4net.Tools.exe html-report --input-model <path-to-ecore-model> --output-report <path-to-output-report.html>
+uml4net.Tools.exe inspect -?
+uml4net.Tools.exe inspect --input-model <path-to-UML-model> --output-report <path-to-output-report.txt>
+uml4net.Tools.exe excel-report -? 
+uml4net.Tools.exe excel-report --input-model <path-to-UML-model> --output-report <path-to-output-report.xlsx>
+uml4net.Tools.exe html-report -?
+uml4net.Tools.exe html-report --input-model <path-to-UML-model> --output-report <path-to-output-report.html>
+uml4net.Tools.exe html-report --input-model <path-to-UML-model> --pathmaps "pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml="<path-to-referenced-UML-model> --output-report <path-to-output-report.html>
 ```
 
 dotnet tool:
