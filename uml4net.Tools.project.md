@@ -35,6 +35,13 @@ public abstract class ReportCommand : Command
         inputModelFileOption.IsRequired = true;
         this.AddOption(inputModelFileOption);
 
+        var pathMaps = new Option<string[]>(
+            name: "--pathmaps",
+            description: "Add pathmap key-value pairs");
+        pathMaps.AddAlias("-m");
+        pathMaps.AllowMultipleArgumentsPerToken = true;
+        this.AddOption(pathMaps);
+
         var autoOpenReportOption = new Option<bool>(
             name: "--auto-open-report",
             description: "Open the generated report with its default application",

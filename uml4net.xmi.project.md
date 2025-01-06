@@ -31,14 +31,14 @@ The `XmiReaderResult` contains all Packages, inlcuding the root Package, that we
 
 The `.UsingSettings` method is used to configure the settings. The following can be set:
   - LocalReferenceBasePath: the path to the folder where external references (referenced UML models) are available.
-  - PathMaps: a dictionary of path maps that are using in the XMI documents. a path map act as virtual path or aliase that maps to physical file locations
+  - PathMap: a dictionary of path maps that are using in the XMI documents. a path map act as virtual path or aliase that maps to physical file locations
 
-The use of `PathMaps` is demonstrated with the following code snippet:
+The use of `PathMap` is demonstrated with the following code snippet:
 
 ```
 var reader = XmiReaderBuilder.Create()
     .UsingSettings(x =>
-        x.PathMaps = usingSettings ? new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> } : [])
+        x.PathMap = usingSettings ? new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> } : [])
     .WithLogger(loggerFactory)
     .Build();
 
@@ -54,7 +54,7 @@ For each concrete UML class an `IXmiElementReader` is code-generated. This `IXmi
 Reading starts at the `XmiReader.Read` method where a Model, Package or StereoType are read. The code snippet below from `XmiReader.Read` shows the pattern that is repeated accross all the generated `IXmiElementReader` implementations.
 
 ```
-void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
+private void Read(Stream stream, string documentName, XmiReaderResult xmiReaderResult, bool isRoot)
 {
     var settings = new XmlReaderSettings();
 
@@ -70,11 +70,10 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
         {
             if (xmlReader.NodeType == XmlNodeType.Element)
             {
-                switch (xmlReader.Name)
+                switch (xmlReader.LocalName)
                 {
-                    case "uml:Package":
-
-                        var package = (IPackage)xmiElementReaderFacade.QueryXmiElement(xmlReader, this.cache, this.loggerFactory, "uml:Package");
+                    case "Package":
+                        var package = (IPackage)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, cache, this.loggerFactory, "uml:Package");
                         xmiReaderResult.Packages.Add(package);
 
                         if (isRoot)
@@ -83,9 +82,9 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
                         }
 
                         break;
-                    case "uml:Model":
+                    case "Model":
 
-                        var model = (IModel)xmiElementReaderFacade.QueryXmiElement(xmlReader, this.cache, this.loggerFactory, "uml:Model");
+                        var model = (IModel)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, this.cache, this.loggerFactory, "uml:Model");
                         xmiReaderResult.Packages.Add(model);
 
                         if (isRoot)
@@ -94,24 +93,25 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
                         }
 
                         break;
-                    case "uml:Profile":
-                        var profile = (IProfile)xmiElementReaderFacade.QueryXmiElement(xmlReader, this.cache, this.loggerFactory, "uml:Profile");
+                    case "Profile":
+                        var profile = (IProfile)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, this.cache, this.loggerFactory, "uml:Profile");
                         xmiReaderResult.Packages.Add(profile);
 
                         if (isRoot)
                         {
                             xmiReaderResult.Root = profile;
                         }
+
                         break;
                     default:
-                        this.logger.LogWarning("XmiReader: {LocalName} at line:position {DefaultLineInfo}", xmlReader.LocalName, defaultLineInfo);
+                        this.logger.LogWarning("XmiReader: {LocalName} at line:position {Line}:{Position} was not read", xmlReader.LocalName, defaultLineInfo.LineNumber, defaultLineInfo.LinePosition);
                         break;
                 }
             }
         }
     }
 
-    this.TryResolveExternalReferences(xmiReaderResult);
+    this.TryResolveExternalReferences(xmiReaderResult, documentName);
 
     if (isRoot)
     {
@@ -122,7 +122,7 @@ void Read(Stream stream, XmiReaderResult xmiReaderResult, bool isRoot)
 
 ## External References, the ExternalReferenceResolver and the Assembler
 
-The `XmiReader` is responsible for starting the process to resolve external references and to start the `Assembler.Synchronize` process. External references are those `XmiElement`s that are part of another XMI document. A good example is the `PrimitiveTypes.xmi.xml` document which is referenced from the `UML.xmi.xml` document. The `PrimitiveTypes.xmi.xml` file contains primitive types such as Boolean and Integer that are used in the `UML.xmi.xml` file.
+The `XmiReader` is responsible for starting the process to resolve external references and to start the `Assembler.Synchronize` process. External references are those `XmiElement`s that are part of another XMI document. A good example is the `PrimitiveTypes.xmi` document which is referenced from the `UML.xmi` document. The `PrimitiveTypes.xmi` file contains primitive types such as Boolean and Integer that are used in the `UML.xmi` file.
 
 > The `ExternalReferenceResolver` can resolve all external references that are available at the `LocalReferenceBasePath` that are referenced from any XMI model file that is found, also during the process where external references are resolved.
 

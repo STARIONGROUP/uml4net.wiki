@@ -69,19 +69,25 @@ Each class in the UML model derives from `XmiElement`. The `XmiElement` class ex
   - XmiId: the unique identifier of the Element in the XMI document.
   - XmiGuid: the GUID unique identifier of the Element in the XMI document.
   - XmiType: the name of the XMI type
+  - XmiNamespaceUri: the namespace Uri of the XMi element that it belongs to.
+  - DocumentName: the name of the XMI document(or other data-source)
+  - FullyQualifiedIdentifier: The Fully Qualified Identifier which is the concatenation of the DocumentName and the XmiId, separated by the `#` character. This identiefier is used to store the `XmiElement` in the `XmiElementCache`.
   - SingleValueReferencePropertyIdentifiers: a dictionary of single-valued reference properties and the associated unique identifiers. The key is the name of the property, the value is the unique identifier (XmiId) of the referenced Type.
   - MultiValueReferencePropertyIdentifiers: a dictionary of multivalued reference properties and the associated unique identifiers. The key is the name of the property, the values are the unique identifiers (XmiId) of the referenced Types.
+  - Cache: The  `XmiElementCache` that the `XmiElement` is stored in.
 
- The `XmiElementCache` and `Assembler` work in unison to dereference an object graph. This is necessary when the reference properties of the IXmiElement instances (the UML classes) are not pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
+ The `XmiElementCache` and `Assembler` work in unison to dereference an object graph. This is necessary when the reference properties of the IXmiElement instances (the UML classes) are _not yet_ pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
 
- The `Assembler` exposes the `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property,  of other `XmiElement` instances.
+ The `Assembler` exposes the `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property,  of other `XmiElement` instances. Based on the DocumentName (the name of the XMI document the XmiElement was read from), and the XmiId, the associated `XmiElement` can be retrieved from the `XmiElementCache`.
 
-## Decoration Attributes
+## Decoration Attributes and reflection
 
-The uml4net library/project contains a number of C# attributes that are used to decorate interfaces, classes and properties to make these self documenting. The following C# attributes exist:
+The uml4net library/project contains a number of C# attributes that are used to decorate interfaces, classes and properties to make these self documenting and to support precise reflection. The following C# attributes exist:
   - ClassAttribute: used to decorate an interface and class to make it explicit whether it is abstract, a final specialisation or whether it is active.
   - ImplementsAttribute: used to decorate a property and make it explicit which interface owns this property
   - PropertyAttribute: used to decorate a property and make it explicit what kind of aggregation is used, the multiplicity and other features that are part of the UML model {IsOrdered, IsReadOnly, IsDerived, IsDerivedUnion, IsUnique, DefaultValue}.
   - RedefinedByPropertyAttribute: used to decorate a property in case it has been redefined by another property.
   - RedefinedPropertyAttribute: used to decorate a property in case it redefines another property.
   - SubsettedPropertyAttribute: used to decorate a property in case it subsets another property.
+
+> The `PropertyAttribute` is used by the `Assembler` to process the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` and set the values XmiElement properties.
