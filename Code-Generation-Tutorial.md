@@ -5,7 +5,7 @@
   - Code generation starts with normal hand-coding a number of classes to figure out which kind of code needs to be generated and what the best pattern is going to be.
   - Run the [[ModelInspector|uml4net.Reporting.project#modelinspector]] to get a list of _interesting classes_ that need to be hand-coded for the pattern. Place these classes in a new folder in the **Expected** project folder of the `uml4net.CodeGenerator.Tests` project. Make sure to set the _Build Action_ property of each expected class to _None_, and the _Copy to Output Directory_ property to _Copy Always_. In our example the folder is called `AutoGenXmiReaders`.
   - Add a new `.hbs` template file to the **Templates** folder of the `uml4net.CodeGenerator` project. Set the _Copy to Output Directory_ property to _Copy Always_. In our example this template is called `XmiReaderGenerator.hbs`.
-  - Add a new Generator class to the **Generators** folder of the `uml4net.CodeGenerator`. Typically, this class should inherit from uml4Net.CodeGenerators.UmlHandleBarsGenerator. Override the `GenerateAsync`, `RegisterHelpers` and `RegisterTemplates` methods. In our example this class is called `XmiReaderGenerator.cs`. 
+  - Add a new Generator class to the **Generators** folder of the `uml4net.CodeGenerator` and override the `GenerateAsync`, `RegisterHelpers` and `RegisterTemplates` methods. In our example this class is called `XmiReaderGenerator.cs`. 
 
 ```
 protected override void RegisterHelpers()
