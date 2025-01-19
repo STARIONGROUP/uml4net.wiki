@@ -48,14 +48,15 @@ The application supports the following commands and options to generate the repo
 | excel-report | Generates a tabular report of the UML model |
 | html-report  | Generates a html report of the UML model | 
 
-| option             | shorthand | description | default | 
-| ------------------ | --------- | -------------------------- | ------- | 
-| --no-logo          |           | Suppresses the logo        | false |
-| --input-model      | -i        | The path to the UML file | model.xmi |
-| --pathmaps         | -m        | multiple key=value entries to map a pathmap to a file | - | 
-| --output-report    | -o        | The path to the tabular report file. The extension is required to be .xlsx | tabular-report.xlsx |
-| --auto-open-report | -a        | Open the generated report with its default application | false |
-| --help             | -?        | shows help information     | false |
+| option               | shorthand | description | default | 
+| -------------------- | --------- | -------------------------- | ------- | 
+| --no-logo            |           | Suppresses the logo        | false |
+| --input-model        | -i        | The path to the UML file | model.xmi |
+| --pathmaps           | -m        | multiple key=value entries to map a pathmap to a file | - | 
+| --output-report      | -o        | The path to the tabular report file. The extension is required to be .xlsx | tabular-report.xlsx |
+| --auto-open-report   | -a        | Open the generated report with its default application | false |
+| --use-strict-reading | -s        | When Strict Reading is set to true the reader will throw an exception if it encounters an unknown element or attribute. Otherwise, it will ignore the unknown element or attribute and log a warning. | true |
+| --help               | -?        | shows help information     | false |
 
 windows executable:
 ```
