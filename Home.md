@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/STARIONGROUP/uml4net/master/uml4net-logo.png" width="350">
+
 **uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from a canonical XMI file and [[generate code|Code-Generation-Tutorial]] on the basis of its content. A large part of the classes contained in the various projects are [[code generated|uml4net.CodeGenerator.project]] using uml4net itself by parsing the **Normative Machine Readable Documents** provided with the spec:
 
 | Description | URL |
