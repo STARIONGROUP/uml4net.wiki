@@ -2,6 +2,7 @@
 1. [[Home]]
 1. [[uml4net Tools|uml4net.Tools]]
 1. [[Code Generation Tutorial|Code-Generation-Tutorial]]
+1. [[Primitive Types Mapping|Primitive-Types-Mapping]]
 1. [[Developers Experience|Developers-Experience]]
 
 ## uml4net Solution
