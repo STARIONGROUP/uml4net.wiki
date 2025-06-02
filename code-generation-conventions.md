@@ -6,6 +6,7 @@ In order to translate a UML model to code we make use of the following conventio
 
 ### A [0..1] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |   _ _ _ _                      _ _ _ _    |
 |  |       | [0..1]     [0..1]  |       |   |
@@ -18,6 +19,7 @@ In order to translate a UML model to code we make use of the following conventio
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -53,6 +55,7 @@ TBD
 
 ### A [0..1] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -66,6 +69,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_b -> Because of possibility of referential integrity check
+```
 
 #### DTO
 
@@ -93,6 +97,7 @@ TBD
 
 ### A [0..1] --> [0..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -106,6 +111,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -127,6 +133,7 @@ TBD
 
 ### A [0..1] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -140,6 +147,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -161,6 +169,7 @@ TBD
 
 ### A [0..1] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -174,6 +183,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -195,6 +205,7 @@ TBD
 
 ### A [1..1] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -208,6 +219,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -229,6 +241,7 @@ TBD
 
 ### A [1..1] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -242,6 +255,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -263,7 +277,7 @@ TBD
 
 ### A [1..1] --> [0..*] B
 
-
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -277,6 +291,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -298,6 +313,7 @@ TBD
 
 ### A [1..1] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -311,6 +327,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -332,6 +349,7 @@ TBD
 
 ### A [1..1] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -345,6 +363,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -366,6 +385,7 @@ TBD
 
 ### A [0..*] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -379,6 +399,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_b -> Because of cardinality switch
+```
 
 #### DTO
 
@@ -400,6 +421,7 @@ TBD
 
 ### A [0..*] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -413,6 +435,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_b -> Because of cardinality switch
+```
 
 #### DTO
 
@@ -434,6 +457,7 @@ TBD
 
 ### A [0..*] --> [0..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -447,6 +471,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -468,6 +493,7 @@ TBD
 
 ### A [0..*] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -481,6 +507,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -502,6 +529,7 @@ TBD
 
 ### A [0..*] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -515,6 +543,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A.prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -536,6 +565,7 @@ TBD
 
 ### A [1..*] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -549,6 +579,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -570,6 +601,7 @@ TBD
 
 ### A [1..*] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -583,6 +615,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -604,6 +637,7 @@ TBD
 
 ### A [1..*] --> [0..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -617,6 +651,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Many to Many table
+```
 
 #### DTO
 
@@ -638,6 +673,7 @@ TBD
 
 ### A [1..*] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -651,6 +687,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Many to Many table
+```
 
 #### DTO
 
@@ -672,6 +709,7 @@ TBD
 
 ### A [1..*] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -685,6 +723,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Many to Many table
+```
 
 #### DTO
 
@@ -706,6 +745,7 @@ TBD
 
 ### A [n..*] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -719,6 +759,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_b -> because of single reference value on A side
+```
 
 #### DTO
 
@@ -740,6 +781,7 @@ TBD
 
 ### A [n..*] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -753,6 +795,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_b -> because of single reference value on A side
+```
 
 #### DTO
 
@@ -774,6 +817,7 @@ TBD
 
 ### A [n..*] --> [0..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -787,6 +831,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -808,6 +853,7 @@ TBD
 
 ### A [n..*] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -821,6 +867,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -842,6 +889,7 @@ TBD
 
 ### A [n..*] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -855,6 +903,7 @@ TBD
 DTO:  A.prop_b
 POCO: A.prop_b
 SQL:  A_prop_a__B -> Junction Table
+```
 
 #### DTO
 
@@ -882,6 +931,7 @@ modelling strategy and code generation.
 
 ### A [1..1] --> [0..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -897,6 +947,7 @@ DTO:  A.prop_b
 POCO: A.prop_b
       B.Container
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -918,6 +969,7 @@ TBD
 
 ### A [1..1] --> [1..1] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                      _ _ _ _    |
@@ -933,6 +985,7 @@ DTO:  A.prop_b
 POCO: A.prop_b
       B.Container
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -954,6 +1007,7 @@ TBD
 
 ### A [1..1] --> [0..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -969,6 +1023,7 @@ DTO:  A.prop_b
 POCO: A.prop_b
       B.Container
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -990,6 +1045,7 @@ TBD
 
 ### A [1..1] --> [1..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _                (>1)  _ _ _ _    |
@@ -1005,6 +1061,7 @@ DTO:  A.prop_b
 POCO: A.prop_b
       B.Container
 SQL:  B.prop_a
+```
 
 #### DTO
 
@@ -1026,6 +1083,7 @@ TBD
 
 ### A [1..1] --> [n..*] B
 
+```
 |- - - - - - - - - - - - - - - - - - - - - -|
 |                                           |
 |   _ _ _ _            (>1)(>1)  _ _ _ _    |
@@ -1041,6 +1099,7 @@ DTO:  A.prop_b
 POCO: A.prop_b
       B.Container
 SQL:  B.prop_a
+```
 
 #### DTO
 
