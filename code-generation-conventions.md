@@ -7,14 +7,10 @@ In order to translate a UML model to code we make use of the following conventio
 ### A [0..1] --> [0..1] B
 
 ```
-|- - - - - - - - - - - - - - - - - - - - - -|
-|   _ _ _ _                      _ _ _ _    |
-|  |       | [0..1]     [0..1]  |       |   |
-|  |   A   |------------------->|   B   |   |
-|  |_ _ _ _| prop_a     prop_b  |_ _ _ _|   |
-|                                           |
-|                                           |
-|- - - - - - - - - - - - - - - - - - - - - -|
+   _ _ _ _                      _ _ _ _
+  |       | [0..1]     [0..1]  |       |
+  |   A   |------------------->|   B   |
+  |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
 POCO: A.prop_b
