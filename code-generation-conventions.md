@@ -1,6 +1,7 @@
 # Reference properties
 
-In order to translate a UML model to code we make use of the following conventions for reference properties, i.e. Associations and Composite Aggregation
+In order to translate a UML model to code we make use of the following conventions for reference properties, i.e. Associations and Composite Aggregation. 
+The assumption we make is that each class has a property that is it's unique identifier, the unique identifier is used as reference pointer for DTO and SQL foreign key constraint generation. We typically make use of Guid or UUID for the unique identifier. 
 
 ## Associations
 
@@ -21,11 +22,15 @@ SQL:  B.prop_a
 
 ```
 public class A {
-    public Guid? Prop_b {get; set;}
+
+    /// <summary>
+    /// Gets or sets the (nullable) unique identifier of <see cref="B"/>
+    /// </summary>
+    public Guid? Prop_b { get; set; }
 }
 
 public class B {
-
+    // B does not know of A
 }
 
 ```
@@ -34,11 +39,15 @@ public class B {
 
 ```
 public class A {
-    public B? Prop_b {get; set;}
+
+    /// <summary>
+    /// Gets or sets the (nullable) reference to <see cref="B"/>
+    /// </summary>
+    public B? Prop_b { get; set; }
 }
 
 public class B {
-
+    // B does not know of A
 }
 
 ```
@@ -66,18 +75,32 @@ SQL:  A.prop_b -> Because of possibility of referential integrity check
 
 ```
 public class A {
-    public Guid Prop_b {get; set;}
+
+    /// <summary>
+    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// </summary>
+    public Guid Prop_b { get; set; }
 }
 
 public class B {
-
+    // B does not know of A
 }
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the reference to <see cref="B"/>
+    /// </summary>
+    public B Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
@@ -102,13 +125,33 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b {get; set;}
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the list of reference to <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
@@ -133,13 +176,33 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b {get; set;}
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the list of reference to <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
@@ -164,13 +227,33 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b {get; set;}
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the list of reference to <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
