@@ -115,7 +115,6 @@ public class B {
 #### SQL
 
 ```
-```
 CREATE TABLE "A" (
     id UUID PRIMARY KEY
     b_id UUID
@@ -126,7 +125,6 @@ CREATE TABLE "B" (
 )
 
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id");
-```
 ```
 
 ### A [0..1] --> [0..\*] B
