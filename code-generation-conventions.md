@@ -55,7 +55,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id");
 ```
 
 ### A [0..1] --> [1..1] B
@@ -106,7 +115,18 @@ public class B {
 #### SQL
 
 ```
-TBD
+```
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id");
+```
 ```
 
 ### A [0..1] --> [0..\*] B
