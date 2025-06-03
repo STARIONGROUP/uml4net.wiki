@@ -1102,7 +1102,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; } = [];
+    public ContainerList<B> Prop_b { get; set; };
 }
 
 public class B {
@@ -1173,7 +1173,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; } = [];
+    public ContainerList<B> Prop_b { get; set; };
 }
 
 public class B {
@@ -1244,7 +1244,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; } = [];
+    public ContainerList<B> Prop_b { get; set; };
 }
 
 public class B {
@@ -1315,7 +1315,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; } = [];
+    public ContainerList<B> Prop_b { get; set; };
 }
 
 public class B {
@@ -1386,7 +1386,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; } = [];
+    public ContainerList<B> Prop_b { get; set; };
 }
 
 public class B {
