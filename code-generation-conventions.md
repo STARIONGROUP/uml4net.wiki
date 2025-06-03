@@ -148,7 +148,7 @@ public class A {
     /// <summary>
     /// Gets or sets the unique identifiers of <see cref="B"/>
     /// </summary>
-    public List<Guid> Prop_b {get; set;}
+    public List<Guid> Prop_b { get; set; }
 }
 
 public class B {
@@ -199,7 +199,7 @@ public class A {
     /// <summary>
     /// Gets or sets the unique identifiers of <see cref="B"/>
     /// </summary>
-    public List<Guid> Prop_b {get; set;}
+    public List<Guid> Prop_b { get; set; }
 }
 
 public class B {
@@ -250,7 +250,7 @@ public class A {
     /// <summary>
     /// Gets or sets the unique identifiers of <see cref="B"/>
     /// </summary>
-    public List<Guid> Prop_b {get; set;}
+    public List<Guid> Prop_b { get; set; }
 }
 
 public class B {
@@ -296,7 +296,17 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the (nullable) unique identifier of <see cref="B"/>
+    /// </summary>
+    public Guid? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -327,7 +337,17 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// </summary>
+    public Guid Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -358,7 +378,17 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -389,7 +419,17 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -420,7 +460,17 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -513,7 +563,17 @@ SQL:  A.prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -544,7 +604,17 @@ SQL:  A.prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -575,7 +645,17 @@ SQL:  A.prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -668,7 +748,17 @@ SQL:  A_prop_a__B -> Many to Many table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -699,7 +789,17 @@ SQL:  A_prop_a__B -> Many to Many table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -730,7 +830,17 @@ SQL:  A_prop_a__B -> Many to Many table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -823,7 +933,17 @@ SQL:  A_prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -854,7 +974,17 @@ SQL:  A_prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -885,7 +1015,17 @@ SQL:  A_prop_a__B -> Junction Table
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
@@ -906,6 +1046,9 @@ TBD
 > Please note that for composite aggregation on the `owner` side we only support [1..1] as other multiplicities are not supported in our
 modelling strategy and code generation.
 
+We typicaly make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
+
+
 ### A [1..1] --> [0..1] B
 
 ```
@@ -924,13 +1067,51 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public Guid Container { get; set; }
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="A"/> class.
+    /// </summary>
+    public A()
+    {
+        this.Prop_b = new ContainerList<B>(this);
+    }
+
+    /// <summary>
+    /// Gets or sets the instance of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public ContainerList<B> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public A Container { get; set; }
+}
 ```
 
 #### SQL
@@ -957,13 +1138,51 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// that is contained by <see cref="A"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public Guid Container { get; set; }
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="A"/> class.
+    /// </summary>
+    public A()
+    {
+        this.Prop_b = new ContainerList<B>(this);
+    }
+
+    /// <summary>
+    /// Gets or sets the instance of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public ContainerList<B> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public A Container { get; set; }
+}
 ```
 
 #### SQL
@@ -990,13 +1209,51 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public Guid Container { get; set; }
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="A"/> class.
+    /// </summary>
+    public A()
+    {
+        this.Prop_b = new ContainerList<B>(this);
+    }
+
+    /// <summary>
+    /// Gets or sets the instance of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public ContainerList<B> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public A Container { get; set; }
+}
 ```
 
 #### SQL
@@ -1023,13 +1280,51 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public Guid Container { get; set; }
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="A"/> class.
+    /// </summary>
+    public A()
+    {
+        this.Prop_b = new ContainerList<B>(this);
+    }
+
+    /// <summary>
+    /// Gets or sets the instance of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public ContainerList<B> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public A Container { get; set; }
+}
 ```
 
 #### SQL
@@ -1056,13 +1351,51 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public Guid Container { get; set; }
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="A"/> class.
+    /// </summary>
+    public A()
+    {
+        this.Prop_b = new ContainerList<B>(this);
+    }
+
+    /// <summary>
+    /// Gets or sets the instance of <see cref="B"/>
+    /// that may be contained by <see cref="A"/>
+    /// </summary>
+    public ContainerList<B> Prop_b { get; set; } = [];
+}
+
+public class B {
+
+    /// <summary>
+    /// The Container <see cref="A"/>
+    /// </summary>
+    public A Container { get; set; }
+}
 ```
 
 #### SQL
