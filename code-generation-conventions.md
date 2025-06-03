@@ -1049,7 +1049,7 @@ modelling strategy and code generation.
 We typicaly make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
 
 
-### A [1..1] --> [0..1] B
+### A [1..1] ◆--> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1120,7 +1120,7 @@ public class B {
 TBD
 ```
 
-### A [1..1] --> [1..1] B
+### A [1..1] ◆--> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1191,7 +1191,7 @@ public class B {
 TBD
 ```
 
-### A [1..1] --> [0..\*] B
+### A [1..1] ◆--> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _  
@@ -1262,7 +1262,7 @@ public class B {
 TBD
 ```
 
-### A [1..1] --> [1..\*] B
+### A [1..1] ◆--> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1333,7 +1333,7 @@ public class B {
 TBD
 ```
 
-### A [1..1] --> [n..\*] B
+### A [1..1] ◆--> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
