@@ -52,7 +52,7 @@ The assumption we make is that each class has a property that is it's unique ide
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  B.prop_a Proposed change: use A.prop_b here
+SQL:  A.prop_b
 ```
 
 #### DTO
@@ -93,15 +93,15 @@ public class B {
 
 ```
 CREATE TABLE "A" (
-    id UUID PRIMARY KEY
+    id UUID PRIMARY KEY,
+    b_id UUID
 )
 
 CREATE TABLE "B" (
-    id UUID PRIMARY KEY,
-    a_id UUID
+    id UUID PRIMARY KEY
 )
 
-ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A002
