@@ -308,7 +308,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 ```
 
 ### A [1..1] --> [0..1] B 
-@Sam, I think this is an unwanted situation, because of the fact that dto/poco reference property should be on class B. Therefore should be handled as a modeling error. IMHO the arrow should go from B to A in this case.
+
 ```
    _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [0..1]  |       |
@@ -354,7 +354,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [1..1] --> [1..1] B
@@ -1637,7 +1646,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..1] ◆--> [1..1] B
@@ -1662,7 +1680,7 @@ public class A {
 
     /// <summary>
     /// Gets or sets the unique identifier of <see cref="B"/>
-    /// that is contained by <see cref="A"/>
+    /// that may be contained by <see cref="A"/>
     /// </summary>
     public List<Guid> Prop_b { get; set; } = [];
 }
@@ -1708,7 +1726,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..1] ◆--> [0..\*] B
@@ -1779,7 +1806,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..1] ◆--> [1..\*] B
@@ -1850,7 +1886,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..1] ◆--> [n..\*] B
@@ -1921,5 +1966,14 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
