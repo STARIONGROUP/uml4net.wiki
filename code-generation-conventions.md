@@ -106,7 +106,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A002
 
-A [0..1] --> [1..1] B
+**A [0..1] --> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -168,7 +168,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A003
 
-A [0..1] --> [0..\*] B
+**A [0..1] --> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -230,7 +230,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A004
 
-A [0..1] --> [1..\*] B
+**A [0..1] --> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -292,7 +292,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A005
 
-A [0..1] --> [n..\*] B
+**A [0..1] --> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -354,7 +354,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A006
 
-A [1..1] --> [0..1] B
+**A [1..1] --> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -415,7 +415,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A007
 
-A [1..1] --> [1..1] B
+**A [1..1] --> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -477,7 +477,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A008 
 
-A [1..1] --> [0..\*] B
+**A [1..1] --> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -539,7 +539,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A009
 
-A [1..1] --> [1..\*] B
+**A [1..1] --> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -601,7 +601,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A010
 
-A [1..1] --> [n..\*] B
+**A [1..1] --> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -663,7 +663,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 
 ### A011
 
-A [0..\*] --> [0..1] B
+**A [0..\*] --> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -725,7 +725,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A012
 
-A [0..\*] --> [1..1] B
+**A [0..\*] --> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -787,7 +787,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A013
 
-A [0..\*] --> [0..\*] B
+**A [0..\*] --> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -856,7 +856,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A014
 
-A [0..\*] --> [1..\*] B
+**A [0..\*] --> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -925,7 +925,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A015
 
-A [0..\*] --> [n..\*] B
+**A [0..\*] --> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -994,7 +994,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A016
 
-A [1..\*] --> [0..1] B
+**A [1..\*] --> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1056,7 +1056,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A017
 
-A [1..\*] --> [1..1] B
+**A [1..\*] --> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1118,7 +1118,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A018
 
-A [1..\*] --> [0..\*] B
+**A [1..\*] --> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1187,7 +1187,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A019
 
-A [1..\*] --> [1..\*] B
+**A [1..\*] --> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1256,7 +1256,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A020
 
-A [1..\*] --> [n..\*] B
+**A [1..\*] --> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -1325,7 +1325,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A021
 
-A [n..\*] --> [0..1] B
+**A [n..\*] --> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1387,7 +1387,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A022
 
-A [n..\*] --> [1..1] B
+**A [n..\*] --> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1449,7 +1449,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 ### A023
 
-A [n..\*] --> [0..\*] B
+**A [n..\*] --> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1518,7 +1518,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A024
 
-A [n..\*] --> [1..\*] B
+**A [n..\*] --> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1587,7 +1587,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 ### A025
 
-A [n..\*] --> [n..\*] B
+**A [n..\*] --> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -1665,7 +1665,7 @@ We typicaly make use of the `ContainerList<T>`, this is a convenience collection
 
 ### A026
 
-A [1..1] ◆--> [0..1] B
+**A [1..1] ◆--> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1747,7 +1747,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 
 ### A027
 
-A [1..1] ◆--> [1..1] B
+**A [1..1] ◆--> [1..1] B**
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1829,7 +1829,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 
 ### A028
 
-A [1..1] ◆--> [0..\*] B
+**A [1..1] ◆--> [0..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _  
@@ -1911,7 +1911,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 
 ### A029
 
-A [1..1] ◆--> [1..\*] B
+**A [1..1] ◆--> [1..\*] B**
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1993,7 +1993,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 
 ### A020
 
-A [1..1] ◆--> [n..\*] B
+**A [1..1] ◆--> [n..\*] B**
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
