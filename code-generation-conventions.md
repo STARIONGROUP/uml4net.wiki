@@ -64,7 +64,7 @@ CREATE TABLE "B" (
     a_id UUID
 )
 
-ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id");
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [0..1] --> [1..1] B
@@ -117,14 +117,14 @@ public class B {
 ```
 CREATE TABLE "A" (
     id UUID PRIMARY KEY
-    b_id UUID
+    b_id UUID NOT NULL
 )
 
 CREATE TABLE "B" (
     id UUID PRIMARY KEY,
 )
 
-ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id");
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [0..1] --> [0..\*] B
@@ -177,14 +177,14 @@ public class B {
 ```
 CREATE TABLE "A" (
     id UUID PRIMARY KEY
-    b_id UUID
 )
 
 CREATE TABLE "B" (
     id UUID PRIMARY KEY,
+    a_id UUID
 )
 
-ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [0..1] --> [1..\*] B
@@ -237,14 +237,14 @@ public class B {
 ```
 CREATE TABLE "A" (
     id UUID PRIMARY KEY
-    b_id UUID
 )
 
 CREATE TABLE "B" (
     id UUID PRIMARY KEY,
+    a_id UUID
 )
 
-ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [0..1] --> [n..\*] B
@@ -297,14 +297,14 @@ public class B {
 ```
 CREATE TABLE "A" (
     id UUID PRIMARY KEY
-    b_id UUID
 )
 
 CREATE TABLE "B" (
     id UUID PRIMARY KEY,
+    a_id UUID
 )
 
-ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [1..1] --> [0..1] B 
@@ -405,7 +405,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [1..1] --> [0..\*] B
@@ -440,13 +449,32 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [1..1] --> [1..\*] B
@@ -481,13 +509,32 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [1..1] --> [n..\*] B
@@ -522,13 +569,32 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+    a_id UUID NOT NULL
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
 ### A [0..\*] --> [0..1] B
@@ -547,19 +613,48 @@ SQL:  A.prop_b -> Because of cardinality switch
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [0..\*] --> [1..1] B
@@ -578,19 +673,48 @@ SQL:  A.prop_b -> Because of cardinality switch
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID NOT NULL
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [0..\*] --> [0..\*] B
@@ -625,13 +749,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<Guid> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [0..\*] --> [1..\*] B
@@ -666,13 +816,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [0..\*] --> [n..\*] B
@@ -707,13 +883,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..\*] --> [0..1] B
@@ -732,19 +934,48 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [1..\*] --> [1..1] B
@@ -763,19 +994,48 @@ SQL:  B.prop_a
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID NOT NULL
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [1..\*] --> [0..\*] B
@@ -810,13 +1070,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..\*] --> [1..\*] B
@@ -851,13 +1137,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [1..\*] --> [n..\*] B
@@ -892,13 +1204,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [n..\*] --> [0..1] B
@@ -917,19 +1255,48 @@ SQL:  A_prop_b -> because of single reference value on A side
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [n..\*] --> [1..1] B
@@ -948,19 +1315,48 @@ SQL:  A_prop_b -> because of single reference value on A side
 #### DTO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public Guid Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public B Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY,
+    b_id UUID NOT NULL
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
 ### A [n..\*] --> [0..\*] B
@@ -995,13 +1391,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [n..\*] --> [1..\*] B
@@ -1036,13 +1458,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ### A [n..\*] --> [n..\*] B
@@ -1077,13 +1525,39 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// </summary>
+    public List<B> Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY
+)
+
+CREATE TABLE "A_b_id__B"
+(
+    "sourceA" UUID NOT NULL,
+    "targetB" UUID NOT NULL,
+    PRIMARY KEY ("sourceA", "targetB")
+)
+
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REFERENCES "A" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
+ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
 ## Composite Aggregration
