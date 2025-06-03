@@ -4,43 +4,45 @@ In order to translate a UML model to code we make use of the following conventio
 The assumption we make is that each class has a property that is it's unique identifier, the unique identifier is used as reference pointer for DTO and SQL foreign key constraint generation. We typically make use of Guid or UUID for the unique identifier. 
 
 
-| ID                                     | Reference Property              |
-|----------------------------------------|---------------------------------|
-| [A001](#a001---a-0..1----0..1-b)       | A001 - A [0..1] --> [0..1] B    |
-| [A002](#a002---a-0..1----1..1-b)       | A002 - A [0..1] --> [1..1] B    |
-| [A003](#a003---a-0..1----0..*-b)       | A003 - A [0..1] --> [0..*] B    |
-| [A004](#a004---a-0..1----1..*-b)       | A004 - A [0..1] --> [1..*] B    |
-| [A005](#a005---a-0..1----n..*-b)       | A005 - A [0..1] --> [n..*] B    |
-| [A006](#a006---a-1..1----0..1-b)       | A006 - A [1..1] --> [0..1] B    |
-| [A007](#a007---a-1..1----1..1-b)       | A007 - A [1..1] --> [1..1] B    |
-| [A008](#a008---a-1..1----0..*-b)       | A008 - A [1..1] --> [0..*] B    |
-| [A009](#a009---a-1..1----1..*-b)       | A009 - A [1..1] --> [1..*] B    |
-| [A010](#a010---a-1..1----n..*-b)       | A010 - A [1..1] --> [n..*] B    |
-| [A011](#a011---a-0..*----0..1-b)       | A011 - A [0..*] --> [0..1] B    |
-| [A012](#a012---a-0..*----1..1-b)       | A012 - A [0..*] --> [1..1] B    |
-| [A013](#a013---a-0..*----0..*-b)       | A013 - A [0..*] --> [0..*] B    |
-| [A014](#a014---a-0..*----1..*-b)       | A014 - A [0..*] --> [1..*] B    |
-| [A015](#a015---a-0..*----n..*-b)       | A015 - A [0..*] --> [n..*] B    |
-| [A016](#a016---a-1..*----0..1-b)       | A016 - A [1..*] --> [0..1] B    |
-| [A017](#a017---a-1..*----1..1-b)       | A017 - A [1..*] --> [1..1] B    |
-| [A018](#a018---a-1..*----0..*-b)       | A018 - A [1..*] --> [0..*] B    |
-| [A019](#a019---a-1..*----1..*-b)       | A019 - A [1..*] --> [1..*] B    |
-| [A020](#a020---a-1..*----n..*-b)       | A020 - A [1..*] --> [n..*] B    |
-| [A021](#a021---a-n..*----0..1-b)       | A021 - A [n..*] --> [0..1] B    |
-| [A022](#a022---a-n..*----1..1-b)       | A022 - A [n..*] --> [1..1] B    |
-| [A023](#a023---a-n..*----0..*-b)       | A023 - A [n..*] --> [0..*] B    |
-| [A024](#a024---a-n..*----1..*-b)       | A024 - A [n..*] --> [1..*] B    |
-| [A025](#a025---a-n..*----n..*-b)       | A025 - A [n..*] --> [n..*] B    |
-| [A026](#a026---a-1..1------0..1-b)     | A026 - A [1..1] ◆--> [0..1] B   |
-| [A027](#a027---a-1..1------1..1-b)     | A027 - A [1..1] ◆--> [1..1] B   |
-| [A028](#a028---a-1..1------0..*-b)     | A028 - A [1..1] ◆--> [0..*] B   |
-| [A029](#a029---a-1..1------1..*-b)     | A029 - A [1..1] ◆--> [1..*] B   |
-| [A020](#a020---a-1..1------n..*-b)     | A020 - A [1..1] ◆--> [n..*] B   |
+| ID             | Reference Property              |
+|----------------|---------------------------------|
+| [A001](#A001)  | A001 - A [0..1] --> [0..1] B    |
+| [A002](#A002)  | A002 - A [0..1] --> [1..1] B    |
+| [A003](#A003)  | A003 - A [0..1] --> [0..*] B    |
+| [A004](#A004)  | A004 - A [0..1] --> [1..*] B    |
+| [A005](#a005)  | A005 - A [0..1] --> [n..*] B    |
+| [A006](#a006)  | A006 - A [1..1] --> [0..1] B    |
+| [A007](#a007)  | A007 - A [1..1] --> [1..1] B    |
+| [A008](#a008)  | A008 - A [1..1] --> [0..*] B    |
+| [A009](#a009)  | A009 - A [1..1] --> [1..*] B    |
+| [A010](#a010)  | A010 - A [1..1] --> [n..*] B    |
+| [A011](#a011)  | A011 - A [0..*] --> [0..1] B    |
+| [A012](#a012)  | A012 - A [0..*] --> [1..1] B    |
+| [A013](#a013)  | A013 - A [0..*] --> [0..*] B    |
+| [A014](#a014)  | A014 - A [0..*] --> [1..*] B    |
+| [A015](#a015)  | A015 - A [0..*] --> [n..*] B    |
+| [A016](#a016)  | A016 - A [1..*] --> [0..1] B    |
+| [A017](#a017)  | A017 - A [1..*] --> [1..1] B    |
+| [A018](#a018)  | A018 - A [1..*] --> [0..*] B    |
+| [A019](#a019)  | A019 - A [1..*] --> [1..*] B    |
+| [A020](#a020)  | A020 - A [1..*] --> [n..*] B    |
+| [A021](#a021)  | A021 - A [n..*] --> [0..1] B    |
+| [A022](#a022)  | A022 - A [n..*] --> [1..1] B    |
+| [A023](#a023)  | A023 - A [n..*] --> [0..*] B    |
+| [A024](#a024)  | A024 - A [n..*] --> [1..*] B    |
+| [A025](#a025)  | A025 - A [n..*] --> [n..*] B    |
+| [A026](#a026)  | A026 - A [1..1] ◆--> [0..1] B   |
+| [A027](#a027)  | A027 - A [1..1] ◆--> [1..1] B   |
+| [A028](#a028)  | A028 - A [1..1] ◆--> [0..*] B   |
+| [A029](#a029)  | A029 - A [1..1] ◆--> [1..*] B   |
+| [A020](#a020)  | A020 - A [1..1] ◆--> [n..*] B   |
 
 
 ## Associations
 
-### A001 - A [0..1] --> [0..1] B
+### A001 
+
+A [0..1] --> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _
@@ -102,7 +104,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A002 - A [0..1] --> [1..1] B
+### A002
+
+A [0..1] --> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -162,7 +166,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A003 - A [0..1] --> [0..\*] B
+### A003
+
+A [0..1] --> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -222,7 +228,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A004 - A [0..1] --> [1..\*] B
+### A004
+
+A [0..1] --> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -282,7 +290,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A005 - A [0..1] --> [n..\*] B
+### A005
+
+A [0..1] --> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -342,7 +352,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A006 - A [1..1] --> [0..1] B
+### A006
+
+A [1..1] --> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -401,7 +413,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A007 - A [1..1] --> [1..1] B
+### A007
+
+A [1..1] --> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -461,7 +475,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A008 - A [1..1] --> [0..\*] B
+### A008 
+
+A [1..1] --> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -521,7 +537,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A009 - A [1..1] --> [1..\*] B
+### A009
+
+A [1..1] --> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -581,7 +599,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A010 - A [1..1] --> [n..\*] B
+### A010
+
+A [1..1] --> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -641,7 +661,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFERRABLE;
 ```
 
-### A011 - A [0..\*] --> [0..1] B
+### A011
+
+A [0..\*] --> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -701,7 +723,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A012 - A [0..\*] --> [1..1] B
+### A012
+
+A [0..\*] --> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -761,7 +785,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A013 - A [0..\*] --> [0..\*] B
+### A013
+
+A [0..\*] --> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -828,7 +854,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A014 - A [0..\*] --> [1..\*] B
+### A014
+
+A [0..\*] --> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -895,7 +923,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A015 - A [0..\*] --> [n..\*] B
+### A015
+
+A [0..\*] --> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -962,7 +992,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A016 - A [1..\*] --> [0..1] B
+### A016
+
+A [1..\*] --> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1022,7 +1054,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A017 - A [1..\*] --> [1..1] B
+### A017
+
+A [1..\*] --> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1082,7 +1116,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A018 - A [1..\*] --> [0..\*] B
+### A018
+
+A [1..\*] --> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1149,7 +1185,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A019 - A [1..\*] --> [1..\*] B
+### A019
+
+A [1..\*] --> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1216,7 +1254,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A020 - A [1..\*] --> [n..\*] B
+### A020
+
+A [1..\*] --> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -1283,7 +1323,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A021 - A [n..\*] --> [0..1] B
+### A021
+
+A [n..\*] --> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1343,7 +1385,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A022 - A [n..\*] --> [1..1] B
+### A022
+
+A [n..\*] --> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1403,7 +1447,9 @@ CREATE TABLE "B" (
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
 ```
 
-### A023 - A [n..\*] --> [0..\*] B
+### A023
+
+A [n..\*] --> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1470,7 +1516,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A024 - A [n..\*] --> [1..\*] B
+### A024
+
+A [n..\*] --> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1537,7 +1585,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A025 - A [n..\*] --> [n..\*] B
+### A025
+
+A [n..\*] --> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
@@ -1613,7 +1663,9 @@ modelling strategy and code generation.
 We typicaly make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
 
 
-### A026 - A [1..1] ◆--> [0..1] B
+### A026
+
+A [1..1] ◆--> [0..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1693,7 +1745,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A027 - A [1..1] ◆--> [1..1] B
+### A027
+
+A [1..1] ◆--> [1..1] B
 
 ```
    _ _ _ _                      _ _ _ _ 
@@ -1773,7 +1827,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A028 - A [1..1] ◆--> [0..\*] B
+### A028
+
+A [1..1] ◆--> [0..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _  
@@ -1853,7 +1909,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A029 - A [1..1] ◆--> [1..\*] B
+### A029
+
+A [1..1] ◆--> [1..\*] B
 
 ```
    _ _ _ _                (>1)  _ _ _ _ 
@@ -1933,7 +1991,9 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A020 - A [1..1] ◆--> [n..\*] B
+### A020
+
+A [1..1] ◆--> [n..\*] B
 
 ```
    _ _ _ _            (>1)(>1)  _ _ _ _ 
