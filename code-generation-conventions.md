@@ -175,7 +175,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
 ```
 
 ### A [0..1] --> [1..\*] B
@@ -226,7 +235,16 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
 ```
 
 ### A [0..1] --> [n..\*] B
@@ -277,11 +295,20 @@ public class B {
 #### SQL
 
 ```
-TBD
+CREATE TABLE "A" (
+    id UUID PRIMARY KEY
+    b_id UUID
+)
+
+CREATE TABLE "B" (
+    id UUID PRIMARY KEY,
+)
+
+ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (b_id) REFERENCES "A"("id");
 ```
 
-### A [1..1] --> [0..1] B
-
+### A [1..1] --> [0..1] B 
+@Sam, I think this is an unwanted situation, because of the fact that dto/poco reference property should be on class B. Therefore should be handled as a modeling error. IMHO the arrow should go from B to A in this case.
 ```
    _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [0..1]  |       |
@@ -312,9 +339,18 @@ public class B {
 #### POCO
 
 ```
-TBD
-```
+public class A {
 
+    /// <summary>
+    /// Gets or sets the list of reference to <see cref="B"/>
+    /// </summary>
+    public B? Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
+```
 #### SQL
 
 ```
@@ -353,7 +389,17 @@ public class B {
 #### POCO
 
 ```
-TBD
+public class A {
+
+    /// <summary>
+    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// </summary>
+    public B Prop_b { get; set; }
+}
+
+public class B {
+    // B does not know of A
+}
 ```
 
 #### SQL
