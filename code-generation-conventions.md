@@ -15,7 +15,7 @@ The assumption we make is that each class has a property that is it's unique ide
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  B.prop_a
+SQL:  B.prop_a Proposed change: use A.prop_b here
 ```
 
 #### DTO
