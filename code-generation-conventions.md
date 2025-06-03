@@ -42,7 +42,7 @@ The assumption we make is that each class has a property that is it's unique ide
 
 ### A001 
 
-A [0..1] --> [0..1] B
+**A [0..1] --> [0..1] B**
 
 ```
    _ _ _ _                      _ _ _ _
