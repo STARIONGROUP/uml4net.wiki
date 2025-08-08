@@ -5,6 +5,7 @@
 1. [[Primitive Types Mapping|Primitive-Types-Mapping]]
 1. [[Code Generation Conventions|code-generation-conventions]]
 1. [[Developers Experience|Developers-Experience]]
+1. [[SBOM]]
 
 ## uml4net Solution
 1. [[uml4net project|uml4net.project]]
