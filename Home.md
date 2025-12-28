@@ -19,6 +19,19 @@ The **uml4net** solution contains the following libraries/packages:
   - `uml4net.Tools`: A [[commandline application|uml4net.Tools.project]] that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
   - 
 
+## Reading a UML model
+
+Reading a UML model is straightforward and is done using the an `IXmiReader`. An instance of `IXmiReader` is created using the `XmiReaderBuilder`. Once the reader is available, point it to a UML model you want to read and you're of to the races:
+
+```
+var reader = XmiReaderBuilder.Create()
+    .Build();
+
+var xmiReaderResult = reader.Read("path-to-your-model");
+```
+
+The `IXmiReader` can be configured with `IXmiReaderSettings`, read more about that [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.xmi.project.md)
+
 ## Code Quality
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)

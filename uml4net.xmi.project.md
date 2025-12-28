@@ -29,17 +29,21 @@ var xmiReaderResult = reader.Read(<...path to XMI file...>);
 
 The `XmiReaderResult` contains all Packages, inlcuding the root Package, that were read. The root Package is the Package, Model or Profile that is at the root of the XMI document being read.
 
-The `.UsingSettings` method is used to configure the settings. The following can be set:
+The `.UsingSettings` method is used to setup the `IXmiReaderSettings`. The following properties can be set:
   - LocalReferenceBasePath: the path to the folder where external references (referenced UML models) are available.
-  - PathMap: a dictionary of path maps that are using in the XMI documents. a path map act as virtual path or aliase that maps to physical file locations
+  - PathMap: a dictionary of path maps that are used in an XMI document. A path map acts as virtual path or alias that maps to physical file locations. This is typically used to let the XmiReader know where the `UMLPrimitiveTypes` can be found when encoded or referenced in an XMI document using: `pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml` 
+  - ValueSeparator: The values of the Properties may be serialized as a single string separated by a separator, (by default by commas). With this setting this can be changed to another character.
+  - MultiReferenceValueSeparator: The values of multivalued Properties may be serialized as a single string separated by a separator, (by default by single space).  With this setting this can be changed to another character.
+  - UseStrictReading: a boolean value indicating whether strict mode should be used while reading the document. When Strict Reading is set to true the reader will throw an exception if it encounters an unknown element or attribute. Otherwise, it will ignore the unknown element or attribute and log a warning.
 
-The use of `PathMap` is demonstrated with the following code snippet:
+The use of `PathMap` and `UseStrictReading` is demonstrated with the following code snippet:
 
 ```
 var reader = XmiReaderBuilder.Create()
-    .UsingSettings(x =>
-        x.PathMap = usingSettings ? new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> } : [])
-    .WithLogger(loggerFactory)
+    .UsingSettings(x => {    
+        x.PathMap = new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> };
+        x.UseStrictReading = fase; 
+    })
     .Build();
 
 var xmiReaderResult = reader.Read(<...path to XMI file...>);
