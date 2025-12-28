@@ -17,7 +17,6 @@ The **uml4net** solution contains the following libraries/packages:
   - `uml4net.HandleBars`: A [[library/project|uml4net.HandleBars.project]] that provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation.
   - `uml4net.Reporting`: A [[library/project|uml4net.Reporting.project]] that provides a number of report generators (html, xlsx, text) that generate documentation on the basis of the loaded UML model.
   - `uml4net.Tools`: A [[commandline application|uml4net.Tools.project]] that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
-  - 
 
 ## Reading a UML model
 
@@ -30,7 +29,7 @@ var reader = XmiReaderBuilder.Create()
 var xmiReaderResult = reader.Read("path-to-your-model");
 ```
 
-The `IXmiReader` can be configured with `IXmiReaderSettings`, read more about that [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.xmi.project.md)
+The `IXmiReader` can be configured with `IXmiReaderSettings`, read more about that [here](uml4net.xmi.project)
 
 ## Code Quality
 
