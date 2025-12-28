@@ -29,7 +29,7 @@ var xmiReaderResult = reader.Read(<...path to XMI file...>);
 
 The `XmiReaderResult` contains all Packages, inlcuding the root Package, that were read. The root Package is the Package, Model or Profile that is at the root of the XMI document being read.
 
-The `.UsingSettings` method is used to setup the `IXmiReaderSettings`. The following properties can be set:
+The `.UsingSettings` extension method is used to setup the `IXmiReaderSettings`. The following properties can be set:
   - LocalReferenceBasePath: the path to the folder where external references (referenced UML models) are available.
   - PathMap: a dictionary of path maps that are used in an XMI document. A path map acts as virtual path or alias that maps to physical file locations. This is typically used to let the XmiReader know where the `UMLPrimitiveTypes` can be found when encoded or referenced in an XMI document using: `pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml` 
   - ValueSeparator: The values of the Properties may be serialized as a single string separated by a separator, (by default by commas). With this setting this can be changed to another character.
@@ -47,7 +47,11 @@ var reader = XmiReaderBuilder.Create()
     .Build();
 
 var xmiReaderResult = reader.Read(<...path to XMI file...>);
+
+var rootPackage = xmiReaderResult.QueryRoot("<xmi:id-of-the-root-package-you-are-interested-in>");
 ```
+
+> NOTE: an XMI document may contain more than 1 UML model at the root. The `QueryRoot` method returns the Model (or Package or Profile) you are interested in to operate on.
 
 ## XmiReaders
 

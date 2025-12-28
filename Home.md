@@ -27,9 +27,11 @@ var reader = XmiReaderBuilder.Create()
     .Build();
 
 var xmiReaderResult = reader.Read("path-to-your-model");
+
+var rootPackage = xmiReaderResult.QueryRoot("<xmi:id-of-the-root-package-you-are-interested-in>");
 ```
 
-The `IXmiReader` can be configured with `IXmiReaderSettings`, read more about that [here](uml4net.xmi.project)
+The `IXmiReader` can be configured with the `IXmiReaderSettings` interface, read more about reading an XMI document [here](uml4net.xmi.project)
 
 ## Code Quality
 
