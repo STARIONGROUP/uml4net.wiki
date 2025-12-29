@@ -3,6 +3,7 @@
 1. [[uml4net Tools|uml4net.Tools]]
 1. [[Code Generation Tutorial|Code-Generation-Tutorial]]
 1. [[Primitive Types Mapping|Primitive-Types-Mapping]]
+1. [[Profiles and StereoTypes|ProfilesAndStereoTypes]]
 1. [[Code Generation Conventions|code-generation-conventions]]
 1. [[Developers Experience|Developers-Experience]]
 1. [[SBOM]]
