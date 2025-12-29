@@ -33,6 +33,8 @@ var rootPackage = xmiReaderResult.QueryRoot("<xmi:id-of-the-root-package-you-are
 
 The `IXmiReader` can be configured with the `IXmiReaderSettings` interface, read more about reading an XMI document [here](uml4net.xmi.project)
 
+With Uml4Net it is also possible to process StereoTypes that have been applied to UML elements. Read more about that [here](ProfilesAndStereoTypes).
+
 ## Code Quality
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=STARIONGROUP_uml4net&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=STARIONGROUP_uml4net)
