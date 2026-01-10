@@ -1,4 +1,4 @@
-The following provides documentation on the helpers that are provided with the [uml4net.HandleBars project|uml4net.HandleBars.project]
+The following provides documentation on the helpers that are provided with the [[uml4net.HandleBars project|uml4net.HandleBars.project]]
 
 # Boolean Helpers
 
