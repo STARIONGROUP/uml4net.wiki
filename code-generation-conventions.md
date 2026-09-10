@@ -34,7 +34,7 @@ The assumption we make is that each class has a property that is it's unique ide
 | [A027](#a027)  | A [1..1] ◆--> [1..1] B   |
 | [A028](#a028)  | A [1..1] ◆--> [0..*] B   |
 | [A029](#a029)  | A [1..1] ◆--> [1..*] B   |
-| [A020](#a020)  | A [1..1] ◆--> [n..*] B   |
+| [A030](#a030)  | A [1..1] ◆--> [n..*] B   |
 
 ## Associations
 
@@ -1989,7 +1989,7 @@ CREATE TABLE "B" (
 ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-### A020
+### A030
 
 **A [1..1] ◆--> [n..\*] B**
 
