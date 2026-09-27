@@ -9,6 +9,12 @@
 1. [[Developers Experience|Developers-Experience]]
 1. [[SBOM]]
 
+## Core Concepts
+1. [[XmiElement]]
+1. [[ContainerList]]
+1. [[XmiElementCache]]
+1. [[Assembler]]
+
 ## uml4net Solution
 1. [[uml4net project|uml4net.project]]
 1. [[uml4net.Extensions project|uml4net.Extensions.project]]

@@ -59,9 +59,11 @@ The top level class from which everything derives, called **Element**, has two a
 
 Since the **Owner** property is `{readonly, derived, derived-union}`, it cannot be set. When reading an XMI document that contains a UML model, the ownership is encoded. The partial `IElement` interface has an extra hand-coded property called `Possessor` property of type `IElement` used to set the ownership relation when read from the XMI document. The `IElement.Owner` derived property returns the set `Possesor` or null if it is not set.
 
-The `OwnedElement` property, and all composite aggregations found in the UML model, are implemted using the `IContainerList<T>` interface. When an instance of T is added to a `IContainerList<T>` the owner is immediately set as well using the `Possessor` property.
+The `OwnedElement` property, and all composite aggregations found in the UML model, are implemented using the `IContainerList<T>` interface. When an instance of T is added to a `IContainerList<T>` the owner is immediately set as well using the `Possessor` property, and so is the owner end of the composite association (for example `Generalization::specific`). Read more about it on the [[ContainerList]] page.
 
 ## IXmiElement and XmiElement, the XmiElementCache and the Assembler
+
+> Each of these has its own page with the full details: [[XmiElement]], [[XmiElementCache]] and [[Assembler]].
 
 The `IXmiElement` interface and `XmiElement` are hand-coded classes that facilitate, together with the `XmiElementCache` and `Assembler`,  processing a UML model from a data source such as an XMI file and returning a fully dereferenced object graph of a UML model.
 
