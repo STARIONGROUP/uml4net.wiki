@@ -28,7 +28,7 @@ Every mutator of `ContainerList<T>` maintains it:
 
 | Operation | Effect on the elements |
 |---|---|
-| `Add`, `AddRange` | `Possessor` of the added element is set to the container |
+| `Add`, `AddRange`, `Insert` | `Possessor` of the added element is set to the container |
 | `this[index] = value` | `Possessor` of the new element is set; the replaced element is released (`Possessor = null`) |
 | `Remove`, `RemoveAt` | `Possessor` of the removed element is set to `null` |
 | `Clear` | `Possessor` of every element is set to `null` |
@@ -46,7 +46,21 @@ Two details worth knowing:
 - Detaching is guarded with `ReferenceEquals(end, container)`. An element that has been added to another container in the meantime already points at its new owner, and removing it from the old list does not clear that.
 - For a composite property that is **subsetted by a derived composite property with a narrower type**, the actions select by element type. `Package::packagedElement` sets `Type::package` (the owner end of the derived `Package::ownedType`) for the elements that are `IType`, and `Package::nestingPackage` (of the derived `Package::nestedPackage`) for those that are `IPackage`.
 
-A `ContainerList<T>` created with the two-argument constructor `ContainerList(IElement container)` maintains the `Possessor` only. This is the constructor to use for a composite property whose opposite is owned by the association (such as `Element::ownedComment`, whose opposite `owningElement` is not a property of `Comment`).
+A `ContainerList<T>` created with the constructor `ContainerList(IElement container)` maintains the `Possessor` only. This is the constructor to use for a composite property whose opposite is owned by the association (such as `Element::ownedComment`, whose opposite `owningElement` is not a property of `Comment`).
+
+### The upper bound of a single-valued composite property
+
+A composite property with upper bound 1, such as `Constraint::specification [1..1]` or `Property::defaultValue [0..1]`, is an `IContainerList<T>` as well, so that containment is handled by one mechanism (see [design-decisions.md](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md)). The generator creates its list with the constructor `ContainerList(IElement container, string propertyName, int upperBound, Action<T> attachOwnerEnd = null, Action<T> detachOwnerEnd = null)`, which enforces the bound; this is the case for all 86 single-valued composite properties of the metamodel:
+
+```csharp
+public IContainerList<IValueSpecification> Specification
+{
+    get => this.specification ??= new ContainerList<IValueSpecification>(this, "Constraint::specification", 1);
+    set => this.specification = value;
+}
+```
+
+`UpperBound` returns the bound, `int.MaxValue` for an unbounded list. Multi-valued composite properties are not bounded.
 
 ## Rules enforced
 
@@ -55,7 +69,11 @@ A `ContainerList<T>` created with the two-argument constructor `ContainerList(IE
 - `Add(null)`, `AddRange(null)`, `Remove(null)` and `this[index] = null` throw `ArgumentNullException`.
 - Adding the container to its own list throws `InvalidOperationException` ("The container shall not be added as contained item to itself").
 - Adding an element that is already in the list throws `InvalidOperationException` (composite properties are sets; the same element cannot be contained twice).
+- Adding or inserting an element beyond the upper bound throws `InvalidOperationException` that names the property, for example `Constraint::specification holds at most 1 value(s); [second] cannot be added`. Replacing a value through the indexer is allowed.
+- A rejected element is left untouched: its `Possessor` is only set once all the checks pass.
 - Out-of-range indices throw `ArgumentOutOfRangeException`.
+
+The readers report a single-valued composite property that a document gives more than once like any other invalid value: `XmiReadException` in strict mode, otherwise an error log, and the first value is kept.
 
 Note that adding an element to a second container does **not** throw; the element simply moves: its `Possessor` and owner end now point at the new container. It is the caller's responsibility to remove it from the old list if that is what is intended, the derived `Element::ownedElement` of the old container still enumerates the old list.
 

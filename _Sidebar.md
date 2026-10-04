@@ -8,6 +8,7 @@
 1. [[UML Handlerbars Helpers|handlebarshelpers]]
 1. [[Developers Experience|Developers-Experience]]
 1. [[SBOM]]
+1. [Design Decisions](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md)
 
 ## Core Concepts
 1. [[XmiElement]]

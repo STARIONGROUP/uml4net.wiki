@@ -1,6 +1,6 @@
 <img src="https://raw.githubusercontent.com/STARIONGROUP/uml4net/master/uml4net-logo.png" width="350">
 
-**uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from a canonical XMI file and [[generate code|Code-Generation-Tutorial]] on the basis of its content. A large part of the classes contained in the various projects are [[code generated|uml4net.CodeGenerator.project]] using uml4net itself by parsing the **Normative Machine Readable Documents** provided with the spec:
+**uml4net** is a .NET implementation of the [OMG UML specification](https://www.omg.org/spec/UML/). It is typically used to read a UML model from an XMI file, [[generate code|Code-Generation-Tutorial]] on the basis of its content, and write the model back to XMI. A large part of the classes contained in the various projects are [[code generated|uml4net.CodeGenerator.project]] using uml4net itself by parsing the **Normative Machine Readable Documents** provided with the spec:
 
 | Description | URL |
 | ----------- | --- |
@@ -13,7 +13,8 @@ The **uml4net** solution contains the following libraries/packages:
 
   - `uml4net`: The core [[library/project|uml4net.project]] that contains all the class definitions as they appear in the UML 2.5.1 specification.
   - `uml4net.Extensions`: A [[library/project|uml4net.Extensions.project]] that provides extension methods for the uml4net library/project. 
-  - `uml4net.xmi`: A typed XMI reader [[library/project|uml4net.xmi.project]] to read a canonical XMI file that contains a UML model. 
+  - `uml4net.xmi`: A [[library/project|uml4net.xmi.project]] with a typed XMI reader and writer, to read a UML model from an XMI 2.5.1 document and write it back, also as Canonical XMI.
+  - `uml4net.xmi.Extensions.EnterpriseArchitect`: An XMI reader extension to read Enterprise Architect XMI exports.
   - `uml4net.HandleBars`: A [[library/project|uml4net.HandleBars.project]] that provides [HandleBars](https://github.com/Handlebars-Net/Handlebars.Net) helpers to support code generation.
   - `uml4net.Reporting`: A [[library/project|uml4net.Reporting.project]] that provides a number of report generators (html, xlsx, text) that generate documentation on the basis of the loaded UML model.
   - `uml4net.Tools`: A [[commandline application|uml4net.Tools.project]] that is used to generate reports on the contents of a UML model. Find the documentation [here](https://github.com/STARIONGROUP/uml4net/wiki/uml4net.Tools).
@@ -33,7 +34,22 @@ var rootPackage = xmiReaderResult.QueryRoot("<xmi:id-of-the-root-package-you-are
 
 The `IXmiReader` can be configured with the `IXmiReaderSettings` interface, read more about reading an XMI document [here](uml4net.xmi.project)
 
-With Uml4Net it is also possible to process **StereoTypes** that have been applied to UML elements. Read more about that [here](ProfilesAndStereoTypes).
+With Uml4Net it is also possible to process **StereoTypes** that have been applied to UML elements: their applications are resolved against their profile, their tagged values are typed, and they are written back. Read more about that [here](ProfilesAndStereoTypes).
+
+## Writing a UML model
+
+A model is written with an `IXmiWriter`, created with the `XmiWriterBuilder`. Writing the top-level elements of a document together with its `XmiRoot` writes the whole document back, including its documentation, MOF tags, stereotype applications and the content uml4net does not model:
+
+```
+var writer = XmiWriterBuilder.Create()
+    .Build();
+
+writer.Write(xmiReaderResult.DocumentRootElements, "path-to-the-written-model", xmiReaderResult.XmiRoot);
+```
+
+The `IXmiWriter` is configured with the `IXmiWriterSettings` interface, for example to include the packages that referenced elements belong to instead of writing `href` references, or to write Canonical XMI (XMI 2.5.1 Annex B). Read more about writing an XMI document [here](uml4net.xmi.project).
+
+The deliberate design choices of uml4net, in the object model and in the XMI it writes, are recorded in [design-decisions.md](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md).
 
 ## Code Quality
 
@@ -58,6 +74,7 @@ The package are available on Nuget at:
   - [uml4net.HandleBars](https://www.nuget.org/packages/uml4net.HandleBars): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.HandleBars)
   - [uml4net.Reporting](https://www.nuget.org/packages/uml4net.Reporting): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Reporting)
   - [uml4net.Tools](https://www.nuget.org/packages/uml4net.Tools): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.Tools)
+  - [uml4net.xmi.Extensions.EnterpriseArchitect](https://www.nuget.org/packages/uml4net.xmi.Extensions.EnterpriseArchitect): ![NuGet Version](https://img.shields.io/nuget/v/uml4net.xmi.Extensions.EnterpriseArchitect)
 
 ## Build Status
 

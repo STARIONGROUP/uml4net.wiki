@@ -28,114 +28,78 @@ A stereotype:
 
   - is always defined inside a profile
   - is always applied to an existing UML element
-  - can add attributes (often called tagged values)
+  - can add properties, whose values are traditionally called tagged values
 
 ## How stereotypes appear in UML XMI
 
 In UML XMI files:
 
-  - The UML model itself is stored under uml:Model
-  - Stereotype applications are stored separately, as XML elements
-  - Each stereotype application:
-      - lives inside the xmi:XMI document
-      - references the UML element it extends via a base_* attribute
-
+  - The UML model itself is stored under `uml:Model`
+  - Stereotype applications are stored separately, as XML elements of the `xmi:XMI` element, typically after the model
+  - Each stereotype application references the UML element it extends via a `base_*` property
+  - The namespace of the application identifies the profile (UML 2.5.1 clause 12.3.3)
 
 Example (simplified):
 
-```
-<MyProfile:Requirement
-    base_Class="Class_123"
-    xmi:id="REQ-001"
-    priority="High"/>
+```xml
+<MyProfile:Requirement xmi:id="REQ-001" base_Class="Class_123" priority="High"/>
 ```
 
-In this example we see that this StereoType is applied to an instance of `Class` with unique identifier `123`. It has a property called `priority` with value `High`.
+In this example the stereotype `Requirement` is applied to the `Class` with the identifier `Class_123`. Its property `priority` has the value `High`.
 
-## Processing Stereotypes
+## Reading stereotype applications
 
-Stereotype applications:
+Stereotype applications are not UML elements and are not nested inside the element they extend. uml4net reads each one into a `StereoTypeApplication` and **resolves** it once the model is read:
 
-  - are not UML elements
-  - are not nested inside the UML element
-  - are linked by ID references
-  - may or may not have their own xmi:id
+| Property | Content |
+|---|---|
+| `XmiId`, `XmiUuid` | the identity of the application |
+| `StereoTypeName`, `ProfileName`, `NamespaceUri` | the applied stereotype and its profile, as read |
+| `MetaClass`, `ElementIdentifier` | the `base_*` property and the identifier of the extended element, as read |
+| `Stereotype` | the applied `IStereotype`; null when the profile is not available |
+| `ExtendedElement` | the element the stereotype is applied to; null when it could not be resolved |
+| `TaggedValues` | the values of the stereotype's properties, in the order in which they were read |
+| `Attributes` | the values that were serialized as XML attributes, as raw strings |
 
-Because of this, tools usually extract stereotype applications into a **separate data structure**.
+The profile is found by its URI, its `org.omg.xmi.nsURI` tag, the location of the profile document, or its prefix. The profile document must be available to the reader, like any other external document (see [[uml4net.xmi project|uml4net.xmi.project]]).
 
-> That is exactly what the `StereoTypeApplication` class does.
+Each `TaggedValue` holds the `Property` of the stereotype it is a value of, the `RawValues` as read, and the typed `Values`, according to the type of the property:
 
-How StereoTypeApplication helps
+| Property type | Value |
+|---|---|
+| Boolean, Integer, Real, String | `bool`, `int`, `double`, `string` |
+| UnlimitedNatural | `int`, with `int.MaxValue` for `*` |
+| Enumeration | the `IEnumerationLiteral` |
+| Class (a reference) | the referenced `IXmiElement` |
 
-  - The StereoTypeApplication class is a normalized, tool-friendly representation of one applied stereotype.
-  - Instead of dealing with raw XMI XML, it captures just the essential information.
+The applications of a document are also registered with the element they extend, so they can be queried from the element:
 
-```
-/// <summary>
-/// The purpose of the <see cref="StereoTypeApplication"/> is to make of record of the
-/// <see cref="IStereotype"/>s that have been applied to an <see cref="IElement"/>.
-/// </summary>
-public class StereoTypeApplication
-{
-    /// <summary>
-    /// Gets or sets the unique identifier of the XML Element in the XMI document.
-    /// </summary>
-    public string XmiId { get; set; }
-
-    /// <summary>
-    /// Gets or sets the name of the MetaClass that the <see cref="IStereotype"/>
-    /// has been applied to.
-    /// </summary>
-    public string MetaClass { get; set; }
-
-    /// <summary>
-    /// Gets or sets the unique identifier of the <see cref="IElement"/> that
-    /// the <see cref="IStereotype"/> has been applied to.
-    /// </summary>
-    public string ElementIdentifier { get; set; }
-
-    /// <summary>
-    /// gets or sets the name of the applied <see cref="IStereotype"/>.
-    /// </summary>
-    public string StereoTypeName { get; set; }
-
-    /// <summary>
-    /// Gets or sets the name of the <see cref="IProfile"/> that the applied <see cref="IStereotype"/>
-    /// is a member of.
-    /// </summary>
-    public string ProfileName { get; set; }
-
-    /// <summary>
-    /// Gets or sets the key-value pair of attributes (or properties) that
-    /// the <see cref="StereoTypeApplication"/> holds.
-    /// </summary>
-    public Dictionary<string, string> Attributes = new();
-}
-```
-
-When an XMI file contains a UML model wrapped in the `xmi:XMI` XML element, that element may contain so-called Stereotype applications. These are typically located at the bottom of the `xmi:XMI`, after the `uml:Model` XML element. When the `xmi:XMI` XML element is present, uml4net translates this into a `xmiReaderResult.XmiRoot`. The `XmiRoot` class contains a property called `StereoTypeApplications` that contains all the `StereoTypeApplication` objects uml4net could process from the XMI file.
-
-```
+```csharp
 var reader = XmiReaderBuilder.Create()
-    .UsingSettings(x =>
-    {
-        x.UseStrictReading = true;
-    })
-    .WithLogger(this.loggerFactory)
+    .UsingSettings(x => x.LocalReferenceBasePath = <...folder that contains the profile...>)
+    .WithLogger(loggerFactory)
     .Build();
 
 var xmiReaderResult = reader.Read(<path-to-the-XMI-file>);
 
-// get the first StereoTypeApplication from the list
-var stereoTypeApplication = xmiReaderResult.XmiRoot.StereoTypeApplications[1];
+// all the stereotype applications of the document
+foreach (var application in xmiReaderResult.XmiRoot.StereoTypeApplications)
+{
+    Console.WriteLine($"{application.ProfileName}:{application.StereoTypeName} applied to {application.ElementIdentifier}");
+}
 
-Consolte.WriteLine(stereoTypeApplication.ProfileName)
-Consolte.WriteLine(stereoTypeApplication.StereoTypeName)
-Consolte.WriteLine(stereoTypeApplication.XmiId)
-Consolte.WriteLine(stereoTypeApplication.MetaClass)
-Consolte.WriteLine(stereoTypeApplication.ElementIdentifier)
+// the applications of one element
+var @class = <...an element of the model...>;
 
-stereoTypeApplication.Attributes.TryGetValue("<attribute-name-you-are-interested-in>", out var attributeValue);
+var block = @class.QueryStereoTypeApplication("Block");
+var isEncapsulated = block?.QueryTaggedValue("isEncapsulated")?.Values.SingleOrDefault();
 
-Consolte.WriteLine($"<attribute-name-you-are-interested-in>:{attributeValue}")
+foreach (var application in @class.QueryStereoTypeApplications())
+{
+    Console.WriteLine(application.Stereotype?.Name);
+}
 ```
+
+## Writing stereotype applications
+
+Stereotype applications are written by the `IXmiWriter` overload that takes the `XmiRoot` (see [[uml4net.xmi project|uml4net.xmi.project]]). They are written from their resolved state, so an application that is created or changed in code is written: the typed `Values` of a tagged value are written when there are any, and a tagged value that could not be typed is written back as it was read.

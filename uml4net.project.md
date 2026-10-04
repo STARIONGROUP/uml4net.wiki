@@ -24,7 +24,11 @@ The UML 2.5.1 specification makes use of multiple inheritance to describe the UM
   - All UML classes (both abstract and concrete) are generated as C# `public partial interfaces` with owned attributes as C# properties with getters and setters.
   - The name of the interface uses the name of UML class prefixed with an `I`.
   - The namespace of each `interface` starts with `uml4net` (which replaces the root namespace called `UML`) and then includes the rest of the Fully Qualified name.
-  - In case an owned attribute is `derived`, a `derived-union` or `readonly`, the associated property only has a getter.
+  - In case an owned attribute is `derived`, a `derived-union` or `readonly`, the associated property only has a getter; a multi-valued one is an `IReadOnlyList<T>`.
+  - A composite property is an `IContainerList<T>`, also when it is single-valued (see [[ContainerList]]); any other multi-valued property is a `List<T>`.
+  - An optional `[0..1]` property typed by Boolean, Integer, Real or an enumeration is nullable (`bool?`, `int?`, `double?`, `VisibilityKind?`, ...), so that "no value" can be represented.
+  - A property typed by `UnlimitedNatural` is a `string`, with `"*"` for unlimited.
+  - A property whose name equals the name of its class gets an `s` appended (C# CS0542): `Classifier::useCase` is `UseCases`.
   - The generalizations (inheritance) specified in the UML metamodel are generated as inherited interfaces.
   - Each `interface` is decorated with the `[Class]` C# attribute that documents the `interface` (read more about the attributes in the sections below).
   - Each property is decorated with the `[Property]` C# attribute.
@@ -45,9 +49,11 @@ The UML 2.5.1 specification makes use of multiple inheritance to describe the UM
   - In case the property is redefined by another property it is decorated with the `[RedefinedByProperty]` C# attribute.
   - In case the property is a redefinition of another property it is decorated with the `[RedefinedProperty]` C# attribute.
   - In case the property is a derived property it only has a getter that resolves to a hand-coded method that is named using the name of the property prefixed with the word `Query`. These hand-coded methods are implemented as Extension methods in the classes found in the **Extend** project folder.
-  - In case the property is a redefined property it is implemented as an _explicit interface implementation_. The getter and setter will throw in an InvalidOperation exception.
+  - In case the property is a redefined property it is implemented as an _explicit interface implementation_ that forwards to the redefining property, for example `IClassifier.General` to `IClass.SuperClass`. Where the two cannot be reconciled, such as a composite list redefined by one with a narrower element type (`StructuredActivityNode::node` by `SequenceNode::executableNode`), the getter and setter throw an `InvalidOperationException` that names the redefining property.
 
 > The generated classes can be found in the `AutoGenClasses` folder.
+
+The deliberate choices in this mapping, such as single-valued composite properties as `IContainerList<T>` and `UnlimitedNatural` as `string`, are recorded in [design-decisions.md](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md).
 
 ## Containment, Ownership and the Possesor
 
@@ -69,7 +75,7 @@ The `IXmiElement` interface and `XmiElement` are hand-coded classes that facilit
 
 Each class in the UML model derives from `XmiElement`. The `XmiElement` class exposes the following properties:
   - XmiId: the unique identifier of the Element in the XMI document.
-  - XmiGuid: the GUID unique identifier of the Element in the XMI document.
+  - XmiGuid: the `xmi:uuid` of the Element in the XMI document.
   - XmiType: the name of the XMI type
   - XmiNamespaceUri: the namespace Uri of the XMi element that it belongs to.
   - DocumentName: the name of the XMI document(or other data-source)

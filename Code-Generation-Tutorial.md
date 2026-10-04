@@ -43,7 +43,9 @@ public async Task Verify_that_concrete_classes_are_generated([Values(
     "StateMachine",
     "TimeConstraint")] string className)
 {
-    var classes = xmiReaderResult.Root.QueryPackages()
+    var root = xmiReaderResult.QueryRoot(xmiId: "_0", name: "UML");
+
+    var classes = root.QueryPackages()
         .SelectMany(x => x.PackagedElement.OfType<IClass>())
         .Where(x => !x.IsAbstract)
         .ToList();

@@ -1,17 +1,18 @@
 ## Introduction
 
-The `uml4net.xmi` project/library is used to read an XMI document of a UML model and return a fully dereferenced object graph of its contents. The entry point of the library is the `XmiReaderBuilder` which returns an `IXmiReader` that is used to read an XMI document.
+The `uml4net.xmi` project/library reads an XMI 2.5.1 document that contains a UML model and returns a fully dereferenced object graph of its contents, and writes such a graph back to XMI. The entry points are the `XmiReaderBuilder`, which returns an `IXmiReader`, and the `XmiWriterBuilder`, which returns an `IXmiWriter`.
 
-The following code snippet demonstrates how the `XmiReaderBuilder` is used to read an XMI document:
+## Reading
 
-```
+The following code snippet shows how the `XmiReaderBuilder` is used to read an XMI document:
 
+```csharp
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Debug()
     .WriteTo.Console()
     .CreateLogger();
 
-loggerFactory = LoggerFactory.Create(builder =>
+var loggerFactory = LoggerFactory.Create(builder =>
 {
     builder.AddSerilog();
 });
@@ -25,115 +26,123 @@ var reader = XmiReaderBuilder.Create()
 
 var xmiReaderResult = reader.Read(<...path to XMI file...>);
 
-```
-
-The `XmiReaderResult` contains all Packages, inlcuding the root Package, that were read. The root Package is the Package, Model or Profile that is at the root of the XMI document being read.
-
-The `.UsingSettings` extension method is used to setup the `IXmiReaderSettings`. The following properties can be set:
-  - LocalReferenceBasePath: the path to the folder where external references (referenced UML models) are available.
-  - PathMap: a dictionary of path maps that are used in an XMI document. A path map acts as virtual path or alias that maps to physical file locations. This is typically used to let the XmiReader know where the `UMLPrimitiveTypes` can be found when encoded or referenced in an XMI document using: `pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml` 
-  - ValueSeparator: The values of the Properties may be serialized as a single string separated by a separator, (by default by commas). With this setting this can be changed to another character.
-  - MultiReferenceValueSeparator: The values of multivalued Properties may be serialized as a single string separated by a separator, (by default by single space).  With this setting this can be changed to another character.
-  - UseStrictReading: a boolean value indicating whether strict mode should be used while reading the document. When Strict Reading is set to true the reader will throw an exception if it encounters an unknown element or attribute. Otherwise, it will ignore the unknown element or attribute and log a warning.
-
-The use of `PathMap` and `UseStrictReading` is demonstrated with the following code snippet:
-
-```
-var reader = XmiReaderBuilder.Create()
-    .UsingSettings(x => {    
-        x.PathMap = new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> };
-        x.UseStrictReading = fase; 
-    })
-    .Build();
-
-var xmiReaderResult = reader.Read(<...path to XMI file...>);
-
 var rootPackage = xmiReaderResult.QueryRoot("<xmi:id-of-the-root-package-you-are-interested-in>");
 ```
 
-> NOTE: an XMI document may contain more than 1 UML model at the root. The `QueryRoot` method returns the Model (or Package or Profile) you are interested in to operate on.
+> NOTE: an XMI document may contain more than one element at the root. The `QueryRoot` method returns the Model (or Package or Profile) you are interested in to operate on, `QueryRootElement<T>` returns a top-level element of any other type.
 
-## XmiReaders
+### Reader settings
 
-For each concrete UML class an `IXmiElementReader` is code-generated. This `IXmiElementReader` is responsible for reading an XML fragment that describes that `IXmiElement` and its contained `IXmiElement`s. The read method of the `IXmiElementReader` class returns an instance of the `IXmiElement` that it is responsible for. For each owned attribute (i.e. each contained property) the `IXmiElementReaderFacade` is responsible for resolving the correct `IXmiElementReader`.
+The `.UsingSettings` extension method sets up the `IXmiReaderSettings`. The following properties can be set:
 
-> The `IXmiElementReaderFacade` and the `IXmiElementReader` implementations are all code-generated using the uml4net libraries and are stored in the _AutoGenXmiReaders_ project folder.
+| Setting | Default | Meaning |
+|---|---|---|
+| `LocalReferenceBasePath` | | The folder where external documents (referenced UML models) are looked for. |
+| `PathMaps` | empty | Maps virtual paths to physical file locations, e.g. `pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml` as used by Eclipse UML2 models. |
+| `ValueSeparator` | `,` | The separator of property values that are serialized as a single string. |
+| `MultiReferenceValueSeparator` | space | The separator of multi-valued references that are serialized as a single string. |
+| `UseStrictReading` | `true` | Whether the reader rejects content that is not valid XMI 2.5.1, see below. |
+| `ThrowOnUnresolvedReferences` | `false` | Whether references that cannot be resolved end the read with a single `UnresolvedReferencesException`, instead of being logged. |
 
-Reading starts at the `XmiReader.Read` method where a Model, Package or StereoType are read. The code snippet below from `XmiReader.Read` shows the pattern that is repeated accross all the generated `IXmiElementReader` implementations.
-
-```
-private void Read(Stream stream, string documentName, XmiReaderResult xmiReaderResult, bool isRoot)
-{
-    var settings = new XmlReaderSettings();
-
-    stream.Seek(0, SeekOrigin.Begin);
-
-    using (var reader = new StreamReader(stream, detectEncodingFromByteOrderMarks: true))
-
-    using (var xmlReader = XmlReader.Create(reader, settings))
+```csharp
+var reader = XmiReaderBuilder.Create()
+    .UsingSettings(x =>
     {
-        var defaultLineInfo = xmlReader as IXmlLineInfo;
-
-        while (xmlReader.Read())
-        {
-            if (xmlReader.NodeType == XmlNodeType.Element)
-            {
-                switch (xmlReader.LocalName)
-                {
-                    case "Package":
-                        var package = (IPackage)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, cache, this.loggerFactory, "uml:Package");
-                        xmiReaderResult.Packages.Add(package);
-
-                        if (isRoot)
-                        {
-                            xmiReaderResult.Root = package;
-                        }
-
-                        break;
-                    case "Model":
-
-                        var model = (IModel)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, this.cache, this.loggerFactory, "uml:Model");
-                        xmiReaderResult.Packages.Add(model);
-
-                        if (isRoot)
-                        {
-                            xmiReaderResult.Root = model;
-                        }
-
-                        break;
-                    case "Profile":
-                        var profile = (IProfile)xmiElementReaderFacade.QueryXmiElement(xmlReader, documentName, xmlReader.NamespaceURI, this.cache, this.loggerFactory, "uml:Profile");
-                        xmiReaderResult.Packages.Add(profile);
-
-                        if (isRoot)
-                        {
-                            xmiReaderResult.Root = profile;
-                        }
-
-                        break;
-                    default:
-                        this.logger.LogWarning("XmiReader: {LocalName} at line:position {Line}:{Position} was not read", xmlReader.LocalName, defaultLineInfo.LineNumber, defaultLineInfo.LinePosition);
-                        break;
-                }
-            }
-        }
-    }
-
-    this.TryResolveExternalReferences(xmiReaderResult, documentName);
-
-    if (isRoot)
-    {
-        this.assembler.Synchronize();
-    }
-}
+        x.PathMaps = new Dictionary<string, string> { ["pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml"] = <...path to physical file location...> };
+        x.UseStrictReading = false;
+    })
+    .Build();
 ```
 
-## External References, the ExternalReferenceResolver and the Assembler
+### Strict and non-strict reading
 
-The `XmiReader` is responsible for starting the process to resolve external references and to start the `Assembler.Synchronize` process. External references are those `XmiElement`s that are part of another XMI document. A good example is the `PrimitiveTypes.xmi` document which is referenced from the `UML.xmi` document. The `PrimitiveTypes.xmi` file contains primitive types such as Boolean and Integer that are used in the `UML.xmi` file.
+With `UseStrictReading = true` (the default) the reader throws when the document is not valid according to XMI 2.5.1; otherwise it logs the problem and continues with a defined result:
 
-> The `ExternalReferenceResolver` can resolve all external references that are available at the `LocalReferenceBasePath` that are referenced from any XMI model file that is found, also during the process where external references are resolved.
+| Content | Strict | Non-strict |
+|---|---|---|
+| Unknown element or attribute, e.g. EMF `eAnnotations` in an Eclipse UML2 model | `NotSupportedException` | skipped with a warning |
+| Invalid value: a numeric or wrongly cased enumeration literal, a duplicate `xmi:id`, a single-valued reference or composite property given more than once, a MOF tag of the wrong type | `XmiReadException` naming the element, property and line position | logged as an error, the first value is kept |
+| Serialized derived property (XMI 2.5.1 clause 7.8.10) | ignored | ignored |
 
-The `Assembler` works together with the `XmiElementCache` to dereference an object graph. This is necessary when the reference properties of the `IXmiElement` instances (the UML classes) are not pointers to other instances, but are encoded in the `SingleValueReferencePropertyIdentifiers` or `MultiValueReferencePropertyIdentifiers` AND all the instances are stored in the `IXmiElementCache`.
+Namespaces are resolved, not matched literally: a document may bind the UML, XMI or MOF namespace to any prefix, or use the UML namespace as default namespace. Boolean, Integer and Real values are read in their XML Schema lexical forms, independent of the culture, and `xsi:nil` is supported.
 
- The `Synchronize` method that iterates through all the entries in the `SingleValueReferencePropertyIdentifiers` and `MultiValueReferencePropertyIdentifiers` of all the `XmiElement` that are stored in the `XmiElementCache` and updates the single-valued and multi-valued properties of these instances. Both the `SingleValueReferencePropertyIdentifiers` and the `MultiValueReferencePropertyIdentifiers` properties are Dictionaries where each entry is a key-value pair that contains the naem of the property, the values are either single or multiple unique identifiers, the `XmiElement.XmiId` property, of other `XmiElement` instances.
+### The XmiReaderResult
+
+| Member | Content |
+|---|---|
+| `QueryRoot(xmiId, name)` | a top-level `Package`, `Model` or `Profile` of the document |
+| `QueryRootElement<T>(xmiId)` | a top-level element of any type |
+| `DocumentRootElements` | the top-level elements of the document that was read, the elements to write back to reproduce it |
+| `ExternalRootElements` | the top-level elements of the external documents loaded while resolving references |
+| `RootElements` | the union of the two |
+| `Packages` | all top-level packages that were read, including those of external documents |
+| `XmiRoot` | the document-level content of the document, see below |
+| `ExternalXmiRoots` | the `XmiRoot` of each external document |
+
+The `XmiRoot` holds what an `xmi:XMI` element contains besides the model:
+
+| Property | Content |
+|---|---|
+| `Content` | the top-level model elements |
+| `Documentation` | the `xmi:Documentation` (exporter, exporterVersion, ...) |
+| `Extensions` | the document-level `xmi:Extension` elements |
+| `Tags` | the MOF tags (`mofext:Tag`), such as `org.omg.xmi.nsPrefix` |
+| `StereoTypeApplications` | the stereotype applications, see [[Profiles and StereoTypes|ProfilesAndStereoTypes]] |
+| `DiagramInterchange` | the UML Diagram Interchange content, captured as raw XML |
+| `UnprocessedContent` | other content that uml4net does not model, captured as raw XML |
+
+Captured content is written back unchanged, so a document survives a read-write cycle without losing it.
+
+### External references, the ExternalReferenceResolver and the Assembler
+
+External references are references (`href`) to elements of another XMI document. A good example is `PrimitiveTypes.xmi`, which is referenced from `UML.xmi`. The `ExternalReferenceResolver` loads every referenced document that is available at the `LocalReferenceBasePath` (or through a `PathMaps` entry), also the documents referenced from those, and reads their elements into the same `XmiElementCache`. Relative `href`s are resolved against the referencing document; `xmi:uuid`-based XPointer references are supported as well.
+
+Once all documents are read, the `Assembler` turns the recorded identifiers into object references. References that cannot be resolved are recorded as resolution failures (`NotFound`, `UnexpectedType`, `AlreadyOwned`, `MultiplicityExceeded`), logged, and preserved so the writers can write them back. Read more on the [[Assembler]] and [[XmiElement]] pages.
+
+### XmiReaders
+
+For each concrete UML class an `IXmiElementReader` is code-generated. This reader is responsible for reading the XML fragment of that element and its contained elements, and returns the element. For each owned attribute the `IXmiElementReaderFacade` resolves the correct `IXmiElementReader`.
+
+> The `IXmiElementReaderFacade` and the `IXmiElementReader` implementations are code-generated using the uml4net libraries and are stored in the _AutoGenXmiReaders_ project folder.
+
+## Writing
+
+The following code snippet shows how a model that was read is written back:
+
+```csharp
+var writer = XmiWriterBuilder.Create()
+    .UsingSettings(x => x.ExternalReferenceResolution = ExternalReferenceResolutionKind.Href)
+    .WithLogger(loggerFactory)
+    .Build();
+
+// write one package
+writer.Write(rootPackage, <...path to output file...>);
+
+// write the whole document: its top-level elements and its document-level content
+writer.Write(xmiReaderResult.DocumentRootElements, <...path to output file...>, xmiReaderResult.XmiRoot);
+```
+
+The `IXmiWriter` writes to a file or a `Stream`, synchronously or asynchronously. Overloads take the `Documentation`, document-level `XmiExtension`s and `Tag`s separately; the `XmiRoot` overload writes all document-level parts: documentation, top-level elements, tags, stereotype applications, captured content and extensions.
+
+### Writer settings
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `ExternalReferenceResolution` | `Href` | How references to elements outside the written package are written: `Href` writes an `href` to the original document; `Include` adds the root packages that contain them to the written document, which makes it self-contained. |
+| `UmlNamespaceUri`, `XmiNamespaceUri`, `MofExtNamespaceUri` | the XMI 2.5.1 / UML 2.5.1 URIs | The namespace URIs declared on the root element. |
+| `Indent` | `true` | Whether the XML is indented. |
+| `UseCanonicalXmi` | `false` | Whether the document is written as Canonical XMI (XMI 2.5.1 Annex B). |
+
+A referenced element that is not written and has no `xmi:id`, or no document name, makes the writer throw, since it could not be referred to.
+
+### Default and Canonical XMI
+
+By default the writer writes the model as it was read: the `xmi:id`s and `xmi:uuid`s are not changed, single values are written as attributes, the properties in alphabetical order, and the extensions are kept.
+
+With `UseCanonicalXmi = true` the writer writes Canonical XMI (XMI 2.5.1 Annex B): every property as an element in the canonical order, an `xmi:id` derived from the model (Annex B.6) and an `xmi:uuid` on every object, reference elements without `xmi:type`, and no documentation, extensions or captured content. The same model always gives the same document.
+
+The deliberate serialization choices, such as the property order, `xmi:type` on `href` elements and owner ends that are not written, are recorded in [design-decisions.md](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md).
+
+### XmiWriters
+
+Like the readers, an `XmiElementWriter` is code-generated for each concrete UML class, with a `WriteDefault` and a `WriteCanonical` path, in the _AutoGenXmiWriters_ project folder.

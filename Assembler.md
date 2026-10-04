@@ -31,6 +31,7 @@ For each proxy, in position order, the Assembler:
 - looks the definition up; if it is missing or of the wrong type the proxy is recorded as a failure and **kept**, so a later synchronization can still resolve it;
 - skips it when the definition is already in the list, or is the owner itself;
 - leaves it unresolved when the definition already has a **different** owner (`AlreadyOwned`); an element has exactly one owner, and the Assembler never takes an element away from the container that holds it;
+- leaves it unresolved when the property already holds as many values as the upper bound of its multiplicity (`MultiplicityExceeded`), read from the `[Property]` attribute, for example a proxy of a second value of the single-valued `Constraint::specification`;
 - otherwise **inserts** the definition into the `IContainerList<T>` at the proxy's position (adjusted for proxies before it that stayed unresolved), which sets its `Possessor` and its owner end through the [[ContainerList]] mechanism.
 
 Only a definition that is a top-level element of the other document can be adopted this way; an element that is nested inside another owner there stays with that owner.
@@ -58,6 +59,7 @@ The document part of an `href` is used **as written**; the `ExternalReferenceRes
 | `NotFound` | no element with that identifier is in the cache; most often a document that was not available, such as the UML metamodel referenced from a profile |
 | `UnexpectedType` | the element exists but is not an instance of the property's type |
 | `AlreadyOwned` | a composite proxy refers to an element that already has another owner |
+| `MultiplicityExceeded` | a composite proxy would exceed the upper bound of the composite property |
 
 `ToString()` renders a failure as `doc1.xml#idO1 (uml:Operation).ownedRule -> doc2.xml#idC4 [NotFound]`.
 

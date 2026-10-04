@@ -42,12 +42,16 @@ The cache is also enumerable (`Keys`, `Values`, `Count`, `GetEnumerator`), which
 
 `AddExtender(xmiElement, extender)` and `TryGetExtenders(xmiElement, out extenders)` associate arbitrary objects with an element. This is used by the extension mechanism: an `xmi:Extension` that a registered extender reader understands (for example the Enterprise Architect extension) produces objects that are attached to the extended element without becoming part of the UML model.
 
+## Stereotype applications
+
+`AddStereoTypeApplication(xmiElement, stereoTypeApplication)` and `TryGetStereoTypeApplications(xmiElement, out stereoTypeApplications)` register the stereotype applications of a document with the element they extend, once they are resolved. The extension methods `QueryStereoTypeApplications()` and `QueryStereoTypeApplication(name)` on an element read them through its `Cache`; see [[Profiles and StereoTypes|ProfilesAndStereoTypes]].
+
 ## Where it is used
 
 - **Generated readers** call `TryAdd` for every element as soon as its identity attributes are read, before its children — so that a child can refer back to its owner.
 - **`ExternalReferenceResolver`** walks the cache to collect every recorded `href` and load the documents they point to.
 - **[[Assembler]]** walks the cache to resolve every recorded identifier.
-- **Derived-property emulation of `allInstances()`**: `Class::extension` and `Vertex::incoming`/`outgoing` are defined in the metamodel over all instances of a metaclass; uml4net implements them by searching from the element's containment root (see the `Cache` property of [[XmiElement]] and issue #356 for the scope limitation).
+- **Derived-property emulation of `allInstances()`**: `Class::extension` and `Vertex::incoming`/`outgoing` are defined in the metamodel over all instances of a metaclass; uml4net emulates `allInstances()` over every element of the read: the elements in the cache, which holds the document and the external documents it references, together with the containment trees of those elements, so that elements created in code are included as well.
 - **`XmiReaderResult`**: after reading, the elements of the document that was read and of the external documents are all in the cache; `QueryRootElement<T>(xmiId)` resolves through it.
 
 ## Notes for callers
