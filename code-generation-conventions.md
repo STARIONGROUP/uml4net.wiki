@@ -36,6 +36,21 @@ The assumption we make is that each class has a property that is its unique iden
 | [A029](#a029)  | A [1..1] ◆--> [1..*] B   |
 | [A030](#a030)  | A [1..1] ◆--> [n..*] B   |
 
+## Notation
+
+Each pattern is drawn as an association from `A` to `B`, with the multiplicity and the name of the property at each end. `prop_b` is the property of `A` that refers to `B`; `prop_a` is the opposite end.
+
+- `n` stands for a lower bound that is greater than 1.
+- `◆` marks composite aggregation: `A` contains `B`.
+
+## Cascading
+
+Whether a foreign key cascades an update or a delete follows from what the row means:
+
+- The foreign key of a contained element to its container cascades (`ON UPDATE CASCADE ON DELETE CASCADE`). A contained element cannot exist without its container, so it is deleted with it. This applies to the composite patterns [A026](#a026) to [A030](#a030).
+- Both foreign keys of a junction table cascade. A row in a junction table is a link between two elements and has no meaning when either of them is gone.
+- The foreign key of a plain association does not cascade. The referenced element is not owned, so deleting it while it is still referenced is an error that the constraint reports.
+
 ## Associations
 
 ### A001 
@@ -169,7 +184,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 **A [0..1] --> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..1]     [0..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -231,9 +246,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 **A [0..1] --> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..1]     [1..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -293,9 +308,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 **A [0..1] --> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..1]     [n..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -479,7 +494,7 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 **A [1..1] --> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [0..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -541,9 +556,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 **A [1..1] --> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [1..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -603,9 +618,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") DEFE
 **A [1..1] --> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [n..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -789,7 +804,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 **A [0..\*] --> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..*]     [0..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -858,9 +873,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [0..\*] --> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..*]     [1..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -927,9 +942,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [0..\*] --> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [0..*]     [n..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -1120,7 +1135,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 **A [1..\*] --> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..*]     [0..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -1189,9 +1204,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [1..\*] --> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..*]     [1..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -1258,7 +1273,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [1..\*] --> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..*]     [n..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -1451,7 +1466,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 **A [n..\*] --> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [n..*]     [0..*]  |       |
   |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
@@ -1520,9 +1535,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [n..\*] --> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [n..*]     [1..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -1589,9 +1604,9 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 **A [n..\*] --> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [n..*]     [n..*]  |       |
-  |   A   |---------- -------->|   B   |
+  |   A   |------------------->|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -1661,6 +1676,8 @@ modelling strategy and code generation.
 
 We typically make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
 
+A composite property with an upper bound of 1 ([A026](#a026) and [A027](#a027)) is a `ContainerList<T>` in the POCO as well. Containment is then handled by one mechanism for every composite property, and the list enforces the upper bound; see [[ContainerList]]. The DTO holds only the reference, so there the property is a single `Guid`.
+
 
 ### A026
 
@@ -1688,7 +1705,7 @@ public class A {
     /// Gets or sets the unique identifier of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public List<Guid> Prop_b { get; set; } = [];
+    public Guid? Prop_b { get; set; }
 }
 
 public class B {
@@ -1768,9 +1785,9 @@ public class A {
 
     /// <summary>
     /// Gets or sets the unique identifier of <see cref="B"/>
-    /// that may be contained by <see cref="A"/>
+    /// that is contained by <see cref="A"/>
     /// </summary>
-    public List<Guid> Prop_b { get; set; } = [];
+    public Guid Prop_b { get; set; }
 }
 
 public class B {
@@ -1797,7 +1814,7 @@ public class A {
 
     /// <summary>
     /// Gets or sets the instance of <see cref="B"/>
-    /// that may be contained by <see cref="A"/>
+    /// that is contained by <see cref="A"/>
     /// </summary>
     public ContainerList<B> Prop_b { get; set; }
 }
@@ -1831,10 +1848,10 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 **A [1..1] ◆--> [0..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _  
-  |       | [1..1]     [0..*]   |       |
-  |   A   |◆------------------->|   B   |
-  |_ _ _ _| prop_a     prop_b   |_ _ _ _|
+   _ _ _ _                      _ _ _ _ 
+  |       | [1..1]     [0..*]  |       |
+  |   A   |◆------------------>|   B   |
+  |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
       B.Container
@@ -1913,9 +1930,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 **A [1..1] ◆--> [1..\*] B**
 
 ```
-   _ _ _ _                (>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [1..*]  |       |
-  |   A   |◆--------- -------->|   B   |
+  |   A   |◆------------------>|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
@@ -1995,9 +2012,9 @@ ALTER TABLE "B" ADD CONSTRAINT fk_a FOREIGN KEY (a_id) REFERENCES "A"("id") ON U
 **A [1..1] ◆--> [n..\*] B**
 
 ```
-   _ _ _ _            (>1)(>1)  _ _ _ _ 
+   _ _ _ _                      _ _ _ _ 
   |       | [1..1]     [n..*]  |       |
-  |   A   |◆--------- -------->|   B   |
+  |   A   |◆------------------>|   B   |
   |_ _ _ _| prop_a     prop_b  |_ _ _ _|
 
 DTO:  A.prop_b
