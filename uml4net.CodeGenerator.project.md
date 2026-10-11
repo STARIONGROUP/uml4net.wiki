@@ -4,6 +4,8 @@ The `uml4net.CodeGenerator` project contains various code generators that are ru
 
 > For a tutorial on how to get started with code generation, please read more [[here|Code-Generation-Tutorial]]
 
+> For an overview of how uml4net generates its own code, and of the helpers that are used for it, please read [[Generating uml4net|Generating-uml4net]]
+
 The project contains **Generators**, **Templates** and a `ModelTransformer`.
 
 ## Generators

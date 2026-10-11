@@ -5,7 +5,8 @@
 1. [[Primitive Types Mapping|Primitive-Types-Mapping]]
 1. [[Profiles and StereoTypes|ProfilesAndStereoTypes]]
 1. [[Code Generation Conventions|code-generation-conventions]]
-1. [[UML Handlerbars Helpers|handlebarshelpers]]
+1. [[UML Handlebars Helpers|handlebarshelpers]]
+1. [[Generating uml4net|Generating-uml4net]]
 1. [[Developers Experience|Developers-Experience]]
 1. [[SBOM]]
 1. [Design Decisions](https://github.com/STARIONGROUP/uml4net/blob/development/design-decisions.md)

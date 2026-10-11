@@ -6,6 +6,11 @@ For code generation helpers are used to add logic to a template or, when the alg
 
 > All helpers shall all be placed in the root of the project and no folder structure shall be used.
 
+The helpers are documented on two pages:
+
+  - [[UML Handlebars Helpers|handlebarshelpers]]: the helpers that can be used in any template
+  - [[Generating uml4net|Generating-uml4net]]: the helpers that write code that is specific to uml4net itself
+
 ## Examples
 
 Some examples to give some idea of how helpers are used:
