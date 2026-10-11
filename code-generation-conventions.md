@@ -1,14 +1,14 @@
 # Reference properties
 
 In order to translate a UML model to code we make use of the following conventions for reference properties, i.e. Associations and Composite Aggregation. 
-The assumption we make is that each class has a property that is it's unique identifier, the unique identifier is used as reference pointer for DTO and SQL foreign key constraint generation. We typically make use of Guid or UUID for the unique identifier. 
+The assumption we make is that each class has a property that is its unique identifier, the unique identifier is used as reference pointer for DTO and SQL foreign key constraint generation. We typically make use of Guid or UUID for the unique identifier. 
 
 | ID             | Reference Property              |
 |----------------|---------------------------------|
-| [A001](#A001)  | A [0..1] --> [0..1] B    |
-| [A002](#A002)  | A [0..1] --> [1..1] B    |
-| [A003](#A003)  | A [0..1] --> [0..*] B    |
-| [A004](#A004)  | A [0..1] --> [1..*] B    |
+| [A001](#a001)  | A [0..1] --> [0..1] B    |
+| [A002](#a002)  | A [0..1] --> [1..1] B    |
+| [A003](#a003)  | A [0..1] --> [0..*] B    |
+| [A004](#a004)  | A [0..1] --> [1..*] B    |
 | [A005](#a005)  | A [0..1] --> [n..*] B    |
 | [A006](#a006)  | A [1..1] --> [0..1] B    |
 | [A007](#a007)  | A [1..1] --> [1..1] B    |
@@ -153,12 +153,12 @@ public class B {
 
 ```
 CREATE TABLE "A" (
-    id UUID PRIMARY KEY
+    id UUID PRIMARY KEY,
     b_id UUID NOT NULL
 )
 
 CREATE TABLE "B" (
-    id UUID PRIMARY KEY,
+    id UUID PRIMARY KEY
 )
 
 ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFERRABLE;
@@ -201,7 +201,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the list of reference to <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -263,7 +263,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the list of reference to <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -325,7 +325,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the list of reference to <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -387,7 +387,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the list of reference to <see cref="B"/>
+    /// Gets or sets the (nullable) reference to <see cref="B"/>
     /// </summary>
     public B? Prop_b { get; set; }
 }
@@ -396,6 +396,7 @@ public class B {
     // B does not know of A
 }
 ```
+
 #### SQL
 
 ```
@@ -448,7 +449,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifier of <see cref="B"/>
+    /// Gets or sets the reference to <see cref="B"/>
     /// </summary>
     public B Prop_b { get; set; }
 }
@@ -510,7 +511,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -572,9 +573,9 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
-    public List<Guid> Prop_b { get; set; }
+    public List<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -634,7 +635,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -680,7 +681,7 @@ SQL:  A.prop_b -> Because of cardinality switch
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) unique identifier of <see cref="B"/>
     /// </summary>
     public Guid? Prop_b { get; set; }
 }
@@ -696,7 +697,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) reference to <see cref="B"/>
     /// </summary>
     public B? Prop_b { get; set; }
 }
@@ -742,7 +743,7 @@ SQL:  A.prop_b -> Because of cardinality switch
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the unique identifier of <see cref="B"/>
     /// </summary>
     public Guid Prop_b { get; set; }
 }
@@ -758,7 +759,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the reference to <see cref="B"/>
     /// </summary>
     public B Prop_b { get; set; }
 }
@@ -795,7 +796,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A.prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -820,9 +821,9 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
-    public List<Guid> Prop_b { get; set; }
+    public List<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -864,7 +865,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A.prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -889,7 +890,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -933,7 +934,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A.prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -958,7 +959,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1002,7 +1003,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  B.prop_a
+SQL:  A.prop_b -> Because of cardinality switch
 ```
 
 #### DTO
@@ -1011,7 +1012,7 @@ SQL:  B.prop_a
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) unique identifier of <see cref="B"/>
     /// </summary>
     public Guid? Prop_b { get; set; }
 }
@@ -1027,7 +1028,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) reference to <see cref="B"/>
     /// </summary>
     public B? Prop_b { get; set; }
 }
@@ -1064,7 +1065,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  B.prop_a
+SQL:  A.prop_b -> Because of cardinality switch
 ```
 
 #### DTO
@@ -1073,7 +1074,7 @@ SQL:  B.prop_a
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the unique identifier of <see cref="B"/>
     /// </summary>
     public Guid Prop_b { get; set; }
 }
@@ -1089,7 +1090,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the reference to <see cref="B"/>
     /// </summary>
     public B Prop_b { get; set; }
 }
@@ -1126,7 +1127,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Many to Many table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1151,7 +1152,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1195,7 +1196,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Many to Many table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1220,7 +1221,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1264,7 +1265,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Many to Many table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1289,7 +1290,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1333,7 +1334,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_b -> because of single reference value on A side
+SQL:  A.prop_b -> because of single reference value on A side
 ```
 
 #### DTO
@@ -1342,7 +1343,7 @@ SQL:  A_prop_b -> because of single reference value on A side
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) unique identifier of <see cref="B"/>
     /// </summary>
     public Guid? Prop_b { get; set; }
 }
@@ -1358,7 +1359,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the (nullable) reference to <see cref="B"/>
     /// </summary>
     public B? Prop_b { get; set; }
 }
@@ -1395,7 +1396,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_b -> because of single reference value on A side
+SQL:  A.prop_b -> because of single reference value on A side
 ```
 
 #### DTO
@@ -1404,7 +1405,7 @@ SQL:  A_prop_b -> because of single reference value on A side
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the unique identifier of <see cref="B"/>
     /// </summary>
     public Guid Prop_b { get; set; }
 }
@@ -1420,7 +1421,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the reference to <see cref="B"/>
     /// </summary>
     public B Prop_b { get; set; }
 }
@@ -1457,7 +1458,7 @@ ALTER TABLE "A" ADD CONSTRAINT fk_b FOREIGN KEY (b_id) REFERENCES "B"("id") DEFE
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1482,7 +1483,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1526,7 +1527,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1551,7 +1552,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1595,7 +1596,7 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REF
 
 DTO:  A.prop_b
 POCO: A.prop_b
-SQL:  A_prop_a__B -> Junction Table
+SQL:  A_prop_b__B -> Junction Table
 ```
 
 #### DTO
@@ -1620,7 +1621,7 @@ public class B {
 public class A {
 
     /// <summary>
-    /// Gets or sets the unique identifiers of <see cref="B"/>
+    /// Gets or sets the list of references to <see cref="B"/>
     /// </summary>
     public List<B> Prop_b { get; set; }
 }
@@ -1652,13 +1653,13 @@ ALTER TABLE "A_b_id__B" ADD CONSTRAINT "A_FK_Source" FOREIGN KEY ("sourceA") REF
 ALTER TABLE "A_b_id__B" ADD CONSTRAINT "B_FK_Target" FOREIGN KEY ("targetB") REFERENCES "B" ("id") ON UPDATE CASCADE ON DELETE CASCADE DEFERRABLE;
 ```
 
-## Composite Aggregration
+## Composite Aggregation
 
 > [!IMPORTANT]
 > Please note that for composite aggregation on the `owner` side we only support [1..1] as other multiplicities are not supported in our
 modelling strategy and code generation.
 
-We typicaly make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
+We typically make use of the `ContainerList<T>`, this is a convenience collection that sets the `owner` or `container` object.
 
 
 ### A026
@@ -1716,7 +1717,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; };
+    public ContainerList<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -1798,7 +1799,7 @@ public class A {
     /// Gets or sets the instance of <see cref="B"/>
     /// that may be contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; };
+    public ContainerList<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -1877,10 +1878,10 @@ public class A {
     }
 
     /// <summary>
-    /// Gets or sets the instance of <see cref="B"/>
-    /// that may be contained by <see cref="A"/>
+    /// Gets or sets the instances of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; };
+    public ContainerList<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -1959,10 +1960,10 @@ public class A {
     }
 
     /// <summary>
-    /// Gets or sets the instance of <see cref="B"/>
-    /// that may be contained by <see cref="A"/>
+    /// Gets or sets the instances of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; };
+    public ContainerList<B> Prop_b { get; set; }
 }
 
 public class B {
@@ -2041,10 +2042,10 @@ public class A {
     }
 
     /// <summary>
-    /// Gets or sets the instance of <see cref="B"/>
-    /// that may be contained by <see cref="A"/>
+    /// Gets or sets the instances of <see cref="B"/>
+    /// that are contained by <see cref="A"/>
     /// </summary>
-    public ContainerList<B> Prop_b { get; set; };
+    public ContainerList<B> Prop_b { get; set; }
 }
 
 public class B {
