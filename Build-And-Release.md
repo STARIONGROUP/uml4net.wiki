@@ -24,6 +24,8 @@ Before a release can be made, the following steps shall be followed and executed
 
   1. Run all unit tests and verify that they pass (with the exception of those tests that may need a running server)
   1. Make sure the version numbers of the projects are incremented when things have changed; the project makes use of [SEMVER](https://semver.org/).
+     - The libraries are versioned independently: only a project whose code or dependencies changed gets a new version.
+     - **uml4net.Tools always carries the highest version of the release**, and that version is the one given to the release Github Action (it becomes the git tag and the GitHub release). This holds even when the changes in uml4net.Tools itself would only justify a patch. The reason: `VersionChecker` (`uml4net.Tools/Services/VersionChecker.cs`) compares the version of the running tool with the tag of the latest GitHub release, so a tool with a lower version than the release tag tells every user that a newer version is available.
   1. Update the `<PackageReleaseNotes>` in the .csproj files; this will be visible on https://nuget.org and the content will be used to create a draft release note when invoking the [release Github Action](https://github.com/STARIONGROUP/uml4net/actions/workflows/nuget-release.yml)
 
 Execute the [release action](https://github.com/STARIONGROUP/uml4net/actions/workflows/nuget-release.yml) once this has completed do the following steps
